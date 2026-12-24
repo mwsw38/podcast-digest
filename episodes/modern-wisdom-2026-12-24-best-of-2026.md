@@ -17,4 +17,4 @@ one_liner: "Triaged compilation highlights: Mark Manson's 'ordinary Tuesday test
 
 ## Two Keepers Worth Saving
 - **The Tuesday Test (Mark Manson):** Stop optimizing dating around peak romantic chemistry or 20-point checklists; ask whether you happily want to share this person's default, ordinary Tuesday for the next decade.
-- **Sleep before willpower:** Building your evening wind-down and sleep schedule raises baseline decision quality far more reliably than trying to white-knuckle discipline while exhausted.
+- **Sleep first (Bryan Johnson):** Master sleep, then exercise, because both raise willpower. Tackle food last.

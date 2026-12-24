@@ -16,7 +16,7 @@ one_liner: "Internet Stoicism absorbed Calvinist guilt; Epicurus's hedonic calcu
 - **Transcript:** [Podscripts](https://podscripts.co/podcasts/modern-wisdom/the-life-changing-philosophy-that-history-tried-to-bury-jonny-thomson-1192)
 
 ## Key Concepts & Protocols
-- **When discipline becomes fragility (*tarache*):** If missing a 5 a.m. cold plunge makes you visibly anxious or irritable, the ritual has crossed into superstition.
+- **When discipline becomes fragility (*tarache*):** If missing a 5 a.m. cold plunge leaves you distressed and anxious, the ritual has crossed into superstition. If it makes your life measurably better, keep it.
 - **The real Epicurus:** Not a hedonist — a minimalist who prioritized *removing unnecessary pain* over chasing high-status peaks.
-- **Hedonic calculus:** Accept productive discomfort (training, hard work, pulling the rotten tooth); refuse performative suffering and borrowed goals.
-- **Social rule:** See fewer friends, more often — Epicurus's #1 lever for human flourishing.
+- **Hedonic calculus:** Accept productive discomfort (training, hard work, pulling the rotten tooth); avoid needless suffering. Desires copied from other people (René Girard's idea) deserve suspicion.
+- **Social rule:** See fewer friends, more often — friendship was the greatest of nature's gifts to Epicurus.

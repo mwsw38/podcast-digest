@@ -99,7 +99,7 @@ def slug_id(text: str) -> str:
 def figure(name: str, caption: str, prefix: str, show_caption: bool = True) -> str:
     kind = "colour" if "colour" in name else "mono"
     cap = f"<figcaption>{render_inline(caption)}</figcaption>" if show_caption else ""
-    alt = html.escape(caption.split(". ")[0])
+    alt = html.escape(re.split(r"(?<!Mr)(?<!Mrs)(?<!Dr)(?<!St)\. ", caption)[0].rstrip("."))
     return f'<figure><img class="{kind}" src="{prefix}images/{name}" alt="{alt}" />{cap}</figure>'
 
 

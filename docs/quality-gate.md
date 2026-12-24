@@ -31,7 +31,7 @@ If you cannot start a separate agent, stop. Do not review your own work. Leave t
 ```json
 {
   "week": "2026-W52",
-  "reviewer": "who reviewed it",
+  "reviewer": "separate agent, round N (no model names)",
   "independent": true,
   "date": "2026-12-24",
   "fingerprint": "output of: python3 scripts/quality_gate.py --hash",

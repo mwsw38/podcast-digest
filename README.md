@@ -16,7 +16,7 @@ Weekly 15 minute cross-linked synthesis magazine & concept library — auto-sync
 
 | Week | Edition | Episodes | Read Time | Key Themes |
 |---|---|---|---|---|
-| `2026-W52` | [Issue 01 — Dickens, Magnesium and Rare Earths](issues/2026-W52.md) | 8 | 14 min | Longevity, Neuroplasticity, Philosophy, History, Geopolitics, Wine, Sports |
+| `2026-W52` | [Issue 01 — Dickens, Magnesium and Rare Earths](issues/2026-W52.md) | 9 | 14 min | Longevity, Neuroplasticity, Philosophy, History, Geopolitics, Wine, Sports |
 
 ## Concept Hubs
 
