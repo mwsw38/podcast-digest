@@ -1,0 +1,70 @@
+{
+  "shows": [
+    {
+      "id": "huberman",
+      "name": "Huberman Lab",
+      "host": "Andrew Huberman, Ph.D.",
+      "category": "health",
+      "cadence": "weekly",
+      "rss_url": "https://feeds.megaphone.fm/hubermanlab",
+      "podscripts_slug": "huberman-lab",
+      "happyscribe_slug": null,
+      "notes": "Mon full episode + Thu Essentials recap. Fold Essentials briefly unless it adds fresh findings."
+    },
+    {
+      "id": "modern_wisdom",
+      "name": "Modern Wisdom",
+      "host": "Chris Williamson",
+      "category": "general",
+      "cadence": "weekly",
+      "rss_url": "https://feeds.megaphone.fm/modernwisdom",
+      "podscripts_slug": "modern-wisdom",
+      "happyscribe_slug": "modern-wisdom",
+      "notes": "3 eps/wk. Auto-triage: deep coverage for high-signal psychology/history/science/philosophy guests; 1-paragraph quick hit or skip for pure banter/year-end clips."
+    },
+    {
+      "id": "peter_attia",
+      "name": "The Peter Attia Drive",
+      "host": "Peter Attia, M.D.",
+      "category": "health",
+      "cadence": "weekly",
+      "rss_url": "https://rss.libsyn.com/shows/121729/destinations/713489.xml",
+      "podscripts_slug": "the-peter-attia-drive",
+      "happyscribe_slug": "the-peter-attia-drive",
+      "notes": "Clinical longevity counterweight to Huberman. Monthly AMAs in free feed may be previews unless rebroadcast in full."
+    },
+    {
+      "id": "rest_is_history",
+      "name": "The Rest Is History",
+      "host": "Tom Holland & Dominic Sandbrook",
+      "category": "history",
+      "cadence": "weekly",
+      "rss_url": "https://feeds.megaphone.fm/GLT4787413333",
+      "podscripts_slug": "the-rest-is-history",
+      "happyscribe_slug": "the-rest-is-history",
+      "notes": "2+ eps/wk. Merge multi-part arcs released in the same week into one cohesive historical synthesis."
+    },
+    {
+      "id": "in_our_time",
+      "name": "In Our Time",
+      "host": "Misha Glenny (BBC Radio 4)",
+      "category": "knowledge",
+      "cadence": "weekly",
+      "rss_url": "https://podcasts.files.bbci.co.uk/b006qykl.rss",
+      "podscripts_slug": "in-our-time",
+      "happyscribe_slug": "in-our-time",
+      "notes": "Weekly 45-min academic seminar across history, science, philosophy, culture. Ignore 'Archive:' reruns unless notable."
+    },
+    {
+      "id": "foundmyfitness",
+      "name": "FoundMyFitness",
+      "host": "Rhonda Patrick, Ph.D.",
+      "category": "health",
+      "cadence": "bonus_monthly",
+      "rss_url": "https://rss.libsyn.com/shows/51714/destinations/184296.xml",
+      "podscripts_slug": "foundmyfitness",
+      "happyscribe_slug": null,
+      "notes": "Low-frequency bonus feed (~1-2/month). High-density longevity, micronutrients, sauna/heat stress."
+    }
+  ]
+}
