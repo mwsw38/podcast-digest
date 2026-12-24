@@ -16,7 +16,7 @@ Weekly 15–18 minute cross-linked synthesis magazine & concept library — auto
 
 | Week | Edition | Episodes | Read Time | Key Themes |
 |---|---|---|---|---|
-| `2026-W52` | [Issue 01 — The Optimization Trap, Dickens & The 17 Quiet Metals](issues/2026-W52.md) | 8 | 16 min | Longevity, Neuroplasticity, Philosophy, History, Geopolitics, Wine, Sports |
+| `2026-W52` | [Issue 01 — Dickens, Magnesium and Rare Earths](issues/2026-W52.md) | 8 | 14 min | Longevity, Neuroplasticity, Philosophy, History, Geopolitics, Wine, Sports |
 
 ## Concept Hubs
 
