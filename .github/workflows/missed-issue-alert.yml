@@ -1,0 +1,38 @@
+name: Missed issue alert
+
+on:
+  schedule:
+    # Sundays 11:17 UTC = 12:17 in Vienna (13:17 in summer), hours after the 08:00 sync
+    - cron: "17 11 * * 0"
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: "Send a test alert even if everything is fine"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that this week's issue is live
+        run: |
+          set -o pipefail
+          python3 scripts/check_issue.py | tee result.txt
+      - name: Open a GitHub issue assigned to the owner (this sends the email)
+        if: failure() || inputs.send_test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ inputs.send_test && 'Test alert: The Sunday Magazine' || 'The Sunday Magazine did not publish this week' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          { cat result.txt 2>/dev/null || echo "The check itself failed to run."
+            printf '\nIf the issue is missing, check the Sunday 08:00 job in Antigravity and run it by hand. Close this once sorted.\n\n%s\n' "$RUN_URL"
+          } > body.md
+          gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file body.md
