@@ -160,6 +160,12 @@ def score_link_match(ep_title: str, href: str, prefix: str) -> float:
 
     ep_num = extract_ep_number(ep_title)
     tail_num = None
+    # Hard reject a different part of a series (Part 2 must never get Part 1's transcript)
+    part = re.compile(r"\b(?:part|pt)[\s.\-]*(\d+)", re.I)
+    ep_part, tail_part = part.search(ep_title), part.search(tail)
+    if (ep_part.group(1) if ep_part else None) != (tail_part.group(1) if tail_part else None):
+        if ep_part and tail_part or not (ep_num and re.search(rf"\b{ep_num}\b", tail)):
+            return 0.0
     m_tail_exact = re.fullmatch(r"(\d{2,5})", tail)
     m_tail_lead = re.match(r"^(\d{2,5})-", tail)
     m_tail_end = re.search(r"-(\d{2,5})$", tail)
@@ -276,6 +282,17 @@ def main() -> int:
 
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=args.days)
+    # Reach back to the last issue if it is older than --days, so no episode falls in a gap.
+    dates = [
+        m.group(1)
+        for f in (ROOT / "issues").glob("*.md")
+        if (m := re.search(r"^date:\s*(\d{4}-\d{2}-\d{2})", f.read_text(encoding="utf-8"), re.M))
+    ]
+    if dates:
+        last = datetime.fromisoformat(max(dates)).replace(tzinfo=timezone.utc)
+        if last < cutoff:
+            cutoff = last
+            print(f"Last issue was {max(dates)}: looking back to then. Skip episodes that already have a card.")
     iso_year, iso_week, _ = now.isocalendar()
     week_label = args.week or f"{iso_year}-W{iso_week:02d}"
 
@@ -284,13 +301,15 @@ def main() -> int:
 
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     all_episodes: list[dict] = []
+    failed_feeds: list[str] = []
 
     for show in config["shows"]:
-        print(f"\n[{show['name']}] Checking RSS (last {args.days} days)...", flush=True)
+        print(f"\n[{show['name']}] Checking RSS (since {cutoff:%Y-%m-%d})...", flush=True)
         try:
             eps = fetch_rss_episodes(show, cutoff)
         except Exception as exc:
             print(f"  RSS ERROR: {exc}", file=sys.stderr)
+            failed_feeds.append(show["name"])
             continue
 
         if not eps:
@@ -322,6 +341,8 @@ def main() -> int:
                     if len(transcript_text) > 1000:
                         source = "rss_transcript"
                         transcript_url = ep["rss_transcript_url"]
+                    else:
+                        transcript_text = ""  # too short: fall through to the other sources
                 except Exception:
                     pass
 
@@ -380,11 +401,15 @@ def main() -> int:
         "generated_at": now.isoformat(),
         "lookback_days": args.days,
         "episode_count": len(all_episodes),
+        "failed_feeds": failed_feeds,
         "episodes": all_episodes,
     }
     manifest_path = out_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nSaved manifest ({len(all_episodes)} episodes) -> {manifest_path.relative_to(ROOT)}")
+    if failed_feeds:
+        print(f"FAILED FEEDS: {', '.join(failed_feeds)}. Retry, or say so in the issue.", file=sys.stderr)
+        return 1
     return 0
 
 

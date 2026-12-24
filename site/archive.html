@@ -51,11 +51,12 @@ body {
   font-weight: 700; font-size: 17px; letter-spacing: -0.01em;
   color: var(--ink); text-decoration: none;
 }
-.nav-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+.nav-controls { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
 .nav-controls a, .nav-controls select, .nav-controls button {
   background: var(--bg); color: var(--ink); border: 1px solid var(--border);
   border-radius: 7px; padding: 6px 10px; font-size: 12.5px; text-decoration: none; cursor: pointer;
 }
+.nav-controls select { max-width: min(320px, 100%); text-overflow: ellipsis; }
 .nav-controls a:hover, .nav-controls button:hover { border-color: var(--accent); }
 .page { max-width: 780px; margin: 32px auto 64px; padding: 0 16px; }
 .sheet {
@@ -145,7 +146,7 @@ tr:last-child td { border-bottom: 0; }
   <header class="topbar">
     <a class="brand" href="index.html">The Sunday Magazine</a>
     <div class="nav-controls">
-      <select aria-label="Switch weekly issue" onchange="if(this.value)location.href=this.value"><option value="issues/2026-W52.html">2026-W52 — Issue 01 — The Optimization Trap, Dickens &amp; The 17 Quiet Metals</option></select>
+      <select aria-label="Switch weekly issue" onchange="if(this.value)location.href=this.value"><option value="" selected>Choose an issue…</option><option value="issues/2026-W52.html">2026-W52 — Issue 01 — The Optimization Trap, Dickens &amp; The 17 Quiet Metals</option></select>
       <a href="archive.html">All Issues (1)</a>
       <button type="button" onclick="toggleTheme()">Light / Dark</button>
     </div>
@@ -155,7 +156,7 @@ tr:last-child td { border-bottom: 0; }
       <div class="masthead"><div class="meta-line">Complete Archive</div><h1>All Weekly Issues</h1><p class="deck">1 issue published. Every Sunday at 08:00 Vienna time, a new edition joins the top while all previous weeks stay permanently archived.</p></div><div class="archive-list"><a class="archive-card" href="issues/2026-W52.html">
               <div class="meta-line">Issue 1 &middot; 2026-W52 &middot; 2026-12-24 &middot; 16 min</div>
               <h3>Issue 01 — The Optimization Trap, Dickens &amp; The 17 Quiet Metals</h3>
-              <p>Why brain-targeted magnesium misses young brains, how psychedelics act like anesthesia for therapy, what Epicurus would say about 5 a.m. cold plunges, the six-week sprint that made modern Christmas, the 17 quiet metals running civilization, plus your first Cellar Note and the week in sport.</p>
+              <p>Why brain-targeted magnesium rarely earns its price, how psychedelics act like anesthesia for therapy, what Epicurus would say about 5 a.m. cold plunges, the six-week sprint that made modern Christmas, the 17 quiet metals running civilization, plus your first Cellar Note and the week in sport.</p>
             </a></div>
     </article>
   </main>

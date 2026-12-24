@@ -85,7 +85,8 @@ def render_inline(text: str, link_prefix: str = "") -> str:
 
 
 def slug_id(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    # Same rule as GitHub, so one #anchor works in both the Markdown and the site.
+    return re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
 
 
 def markdown_to_html(md: str, link_prefix: str = "") -> str:
@@ -224,11 +225,12 @@ body {
   font-weight: 700; font-size: 17px; letter-spacing: -0.01em;
   color: var(--ink); text-decoration: none;
 }
-.nav-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+.nav-controls { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
 .nav-controls a, .nav-controls select, .nav-controls button {
   background: var(--bg); color: var(--ink); border: 1px solid var(--border);
   border-radius: 7px; padding: 6px 10px; font-size: 12.5px; text-decoration: none; cursor: pointer;
 }
+.nav-controls select { max-width: min(320px, 100%); text-overflow: ellipsis; }
 .nav-controls a:hover, .nav-controls button:hover { border-color: var(--accent); }
 .page { max-width: 780px; margin: 32px auto 64px; padding: 0 16px; }
 .sheet {
@@ -318,7 +320,7 @@ THEME_JS = """
 
 def render_shell(title: str, inner_html: str, issues: list[dict], current_week: str | None, depth: int = 0) -> str:
     prefix = "../" * depth
-    options = []
+    options = [] if current_week else ['<option value="" selected>Choose an issue…</option>']
     for iss in issues:
         sel = " selected" if iss["week"] == current_week else ""
         options.append(f'<option value="{prefix}issues/{iss["week"]}.html"{sel}>{iss["week"]} — {html.escape(iss["title"])}</option>')

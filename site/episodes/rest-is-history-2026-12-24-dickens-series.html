@@ -51,11 +51,12 @@ body {
   font-weight: 700; font-size: 17px; letter-spacing: -0.01em;
   color: var(--ink); text-decoration: none;
 }
-.nav-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+.nav-controls { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
 .nav-controls a, .nav-controls select, .nav-controls button {
   background: var(--bg); color: var(--ink); border: 1px solid var(--border);
   border-radius: 7px; padding: 6px 10px; font-size: 12.5px; text-decoration: none; cursor: pointer;
 }
+.nav-controls select { max-width: min(320px, 100%); text-overflow: ellipsis; }
 .nav-controls a:hover, .nav-controls button:hover { border-color: var(--accent); }
 .page { max-width: 780px; margin: 32px auto 64px; padding: 0 16px; }
 .sheet {
@@ -158,9 +159,9 @@ tr:last-child td { border-bottom: 0; }
               <h1>#733 &amp; #734 — Charles Dickens &amp; The Story That Made Christmas (Parts 1–2)</h1>
               <p class="deck">Scarred by his father&#x27;s debtor&#x27;s prison at age 12, Dickens wrote A Christmas Carol in six weeks — selling out by Christmas Eve and never going out of print.</p>
             </div>
-            <div class="prose"><h1 id="733-734-charles-dickens-the-story-that-made-christmas-parts-1-2">#733 &amp; #734 — Charles Dickens &amp; The Story That Made Christmas (Parts 1–2)</h1>
+            <div class="prose"><h1 id="733--734--charles-dickens--the-story-that-made-christmas-parts-12">#733 &amp; #734 — Charles Dickens &amp; The Story That Made Christmas (Parts 1–2)</h1>
 <ul><li><strong>Show:</strong> The Rest Is History (Tom Holland &amp; Dominic Sandbrook) · <strong>Dates:</strong> 2026-12-21 &amp; 2026-12-24 · <strong>Combined Duration:</strong> 2h 29m</li><li><strong>Featured in:</strong> <a href="../issues/2026-W52.html#pillar-iii--history--civilizations">Issue 01 — 2026-W52</a></li><li><strong>Transcripts:</strong> <a href="https://podcasts.happyscribe.com/the-rest-is-history/733" target="_blank" rel="noopener">Part 1 (HappyScribe)</a> · <a href="https://podcasts.happyscribe.com/the-rest-is-history/734" target="_blank" rel="noopener">Part 2 (HappyScribe)</a></li></ul>
-<h2 id="key-stories-patterns">Key Stories &amp; Patterns</h2>
+<h2 id="key-stories--patterns">Key Stories &amp; Patterns</h2>
 <ul><li><strong>Outsider fuel:</strong> Descended from domestic servants, sent to a factory at age 12 when his father landed in debtor&#x27;s prison — giving Dickens a visceral grasp of industrial London&#x27;s underclass that aristocratic writers lacked.</li><li><strong>Creative intensity:</strong> Seized full control of <em>The Pickwick Papers</em> early on; by 31 he was a transatlantic celebrity yet publicly took out a London newspaper notice refusing to honor IOUs his father kept forging in his name.</li><li><strong>The six-week sprint:</strong> Wrote <em>A Christmas Carol</em> in just over six weeks (published Dec 19, 1843), sold out by Christmas Eve, never went out of print, and permanently cemented charity and family warmth as the cultural template of Christmas.</li></ul></div>
     </article>
   </main>
