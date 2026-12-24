@@ -55,8 +55,8 @@ def render_inline(text: str, link_prefix: str = "") -> str:
     def repl_link(m: re.Match) -> str:
         label = m.group(1)
         href = m.group(2)
-        if href.endswith(".md") and not href.startswith("http"):
-            # Rewrite relative .md links to .html inside site/
+        if re.search(r"\.md(#.*)?$", href) and not href.startswith("http"):
+            # Rewrite relative .md (and .md#anchor) links to .html inside site/
             href = re.sub(r"\.md(#.*)?$", r".html\1", href)
             if href.startswith("../"):
                 href = link_prefix + href[3:]
