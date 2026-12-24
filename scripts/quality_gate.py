@@ -28,7 +28,7 @@ WEIGHTS = {"works": 25, "layout": 15, "pictures": 10, "facts": 25, "writing": 20
 def fingerprint(week: str) -> str:
     """Covers the issue, its episode cards and its pictures: change any of them and it needs a new review."""
     text = (ROOT / "issues" / f"{week}.md").read_text(encoding="utf-8")
-    files = {f"issues/{week}.md"} | {m for m in re.findall(r"\.\./((?:episodes|images)/[^)#]+)", text)}
+    files = {f"issues/{week}.md"} | {m for m in re.findall(r"\.\./((?:episodes|images)/[\w.-]+)", text)}
     h = hashlib.sha256()
     for f in sorted(files):
         h.update(f.encode() + b"\0" + ((ROOT / f).read_bytes() if (ROOT / f).exists() else b"missing"))

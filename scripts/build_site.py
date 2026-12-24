@@ -297,7 +297,11 @@ def render_cover(iss: dict, secs: list[dict], prefix: str) -> str:
     n = int(iss["meta"].get("cover_story", 1)) - 1
     lead = essays[n] if 0 <= n < len(essays) else essays[0]
     stand = lambda s: render_inline(iss["meta"].get(f"standfirst_{essays.index(s) + 1}", ""))
-    pic = figure(*lead["image"], prefix, show_caption=False) if lead["image"] else ""
+    cover = iss["meta"].get("cover_image", "").split("/")[-1]
+    if cover:
+        pic = figure(cover, iss["meta"].get("cover_caption", ""), prefix)
+    else:
+        pic = figure(*lead["image"], prefix, show_caption=False) if lead["image"] else ""
     parts = [
         f'<a class="lead" href="#{lead["id"]}"><div><p class="label">{render_inline(lead["label"])}</p>'
         f'<h2>{headline(lead["headline"])}</h2><p>{stand(lead)}</p></div>{pic}</a>',

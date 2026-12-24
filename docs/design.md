@@ -4,6 +4,7 @@ The site should read as a printed magazine: white paper, black ink, one red, lar
 
 ## Each issue needs
 - `cover_story: N` in the frontmatter: which of the four essays leads the cover. Pick the one with the best picture.
+- `cover_image` and `cover_caption`: the cover picture with its credit. Use a different picture inside the essay.
 - `standfirst_1` to `standfirst_4`: one or two plain sentences per essay, shown on the cover.
 - A picture for the cover essay, and ideally one more. Put the file in `images/` and add a line after the first paragraph or two:
   `![What it shows. Artist and source, year.](../images/file.jpg)`
