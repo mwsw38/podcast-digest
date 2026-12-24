@@ -81,7 +81,7 @@ def render_inline(text: str, link_prefix: str = "") -> str:
     # Bold + italic
     s = re.sub(r"\*\*\*([^*]+)\*\*\*", r"<strong><em>\1</em></strong>", s)
     # Bold
-    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     # Italic
     s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
     # Verdicts in the scorecard: plain words, red for "don't"

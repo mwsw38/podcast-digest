@@ -12,6 +12,6 @@ Scheduled weekly task: Produce and publish the new weekly edition of The Sunday 
 5. Search the past 7 days of real sports results/highlights across Football (Champions League / major European leagues), Formula 1, Tennis, Chess, NBA, and UFC, plus 1 global highlight one-liner if warranted.
 6. Take the next unchecked [ ] lesson from topics/wine-curriculum.md for The Cellar Note and mark it [x] (<YYYY-Www>).
 7. Write the complete ~15 minute (2,700–3,600 word) issue, in the plain prose of Issue 01, in issues/<YYYY-Www>.md following docs/style-brief.md and docs/design.md (Four Pillars + "Worth doing?" table + Cellar Note + Sporting Brief + Three Things Worth Keeping + Sources table; zero dry lab-number clutter) and compact episode cards in episodes/<slug>.md.
-8. Run `python3 scripts/build_index.py` and `python3 scripts/build_site.py`, run `python3 scripts/check_style.py` and fix everything it reports, verify 0 broken local links in site/, commit (`Publish Issue NN (YYYY-Www)`), and push to origin main.
-9. Report back concisely with the issue title, read time, top 3 highlights, episodes covered, and confirmation that Markdown + HTML archive are pushed.
+8. Run `python3 scripts/build_index.py` and `python3 scripts/build_site.py`, then pass the quality gate in docs/quality-gate.md: `python3 scripts/quality_gate.py` with no failures, plus a review by one separate, independent agent scoring at least 90/100 (fix and review again until it passes; never score your own work). Then commit (`Publish Issue NN (YYYY-Www)`), and push to origin main.
+9. Report back concisely with the issue title, the reviewer's score and remaining findings, read time, top 3 highlights, episodes covered, and confirmation that Markdown + HTML archive are pushed.
 ```

@@ -26,6 +26,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Quality gate (docs/quality-gate.md)
+        run: |
+          python3 -m pip install -q playwright
+          python3 scripts/quality_gate.py --require-review --browser
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact

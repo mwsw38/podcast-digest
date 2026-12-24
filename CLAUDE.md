@@ -24,8 +24,8 @@ If the scheduled prompt disagrees with the files below, **the files win**. `issu
    python3 scripts/build_index.py
    python3 scripts/build_site.py
    ```
-   Then run `python3 scripts/check_style.py`. Fix everything it reports and rebuild before committing.
-8. Commit with a clear message (`Publish Issue NN (YYYY-Www)`) and push to `main`.
+8. **Quality gate (`docs/quality-gate.md`), never skipped:** run `python3 scripts/quality_gate.py` and fix everything. Then have one independent reviewer (a separate agent, not the writer) score the issue. It needs 90 out of 100 and no blockers. Fix and review again until it passes.
+9. Commit with a clear message (`Publish Issue NN (YYYY-Www)`) and push to `main`.
 
 ## Non-Negotiable Rules
 - **No lab-number clutter:** Keep numbers visual and intuitive (like % or timeframes), not clinical sample sizes (`n=44`) or raw milligram splits.
