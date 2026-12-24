@@ -58,7 +58,7 @@ def render_inline(text: str, link_prefix: str = "") -> str:
         if href.endswith(".md") and not href.startswith("http"):
             # Rewrite relative .md links to .html inside site/
             href = re.sub(r"\.md(#.*)?$", r".html\1", href)
-            if link_prefix and href.startswith("../"):
+            if href.startswith("../"):
                 href = link_prefix + href[3:]
         target = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
         return f'<a href="{href}"{target}>{label}</a>'
