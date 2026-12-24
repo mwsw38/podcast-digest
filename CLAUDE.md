@@ -1,36 +1,31 @@
-# CLAUDE.md — Podcast Digest
+# CLAUDE.md — The Sunday Magazine (`podcast-digest`)
 
-Weekly cross-linked podcast synthesis newsletter & concept library for Martin.
+Weekly 15–18 minute cross-linked synthesis magazine & concept library for Martin.
 
-## Tracked Shows
-Defined in `config/shows.json` (single source of truth):
-- **Huberman Lab** (2/wk)
-- **Modern Wisdom** (3/wk — auto-triage banter/recaps vs. high-signal guests)
-- **The Peter Attia Drive** (1/wk — clinical longevity counterweight to Huberman)
-- **The Rest Is History** (2+/wk — compress multi-part weekly arcs into one narrative)
-- **BBC Radio 4 — In Our Time** (1/wk — ignore `Archive:` reruns unless notable)
-- **FoundMyFitness** (bonus monthly feed when new episodes drop)
+## Authoritative Specs
+- **Shows & feeds:** `config/shows.json`
+- **Voice, structure & pillars:** `docs/style-brief.md` *(read before writing any issue)*
+- **Progressive wine lessons:** `topics/wine-curriculum.md` *(take the next `[ ]` item and mark `[x]` with the week code)*
 
-## Weekly Workflow
+## Weekly Workflow (Runs Every Sunday 08:00 Europe/Vienna)
 1. Pull latest: `git pull --rebase origin main`.
-2. Fetch last 7 days of RSS episodes + free public transcripts:
+2. Fetch the last 7 days of RSS episodes + free public transcripts:
    ```bash
    python3 scripts/fetch_week.py --days 7
    ```
-3. Read `data/raw/<YYYY-Www>/manifest.json` and the fetched `.txt` transcripts.
-4. Synthesize one **15–20 minute (~3,500–4,500 word)** weekly newsletter in `issues/<YYYY-Www>.md` following `docs/style-brief.md` (once finalized) + compact episode reference cards in `episodes/<slug>.md`.
-5. Rebuild concept hubs and `README.md`:
+3. Inspect `data/raw/<YYYY-Www>/manifest.json` and read the fetched `.txt` transcripts.
+4. Search the past 7 days of sports news for **The Sporting Brief** (Football/Champions League, F1, Tennis, Chess, NBA, UFC + 1 global highlight one-liner if warranted).
+5. Check `topics/wine-curriculum.md` for the next unchecked **Cellar Note** lesson and mark it `[x] (<YYYY-Www>)`.
+6. Write the complete ~15–18 minute issue in `issues/<YYYY-Www>.md` strictly following `docs/style-brief.md` + compact episode reference cards in `episodes/<slug>.md`.
+7. Rebuild concept hubs, `README.md`, and the multi-week HTML magazine (`site/`):
    ```bash
    python3 scripts/build_index.py
+   python3 scripts/build_site.py
    ```
-6. Commit and push to `main`.
+8. Commit with a clear message (`Publish Issue NN (YYYY-Www)`) and push to `main`.
 
-## Evidence & Accuracy Rules
-- **Health & longevity claims** must carry an explicit evidence tag:
-  - `[Human RCT / Consensus]`
-  - `[Observational / Early Human]`
-  - `[Mechanistic / Animal Only]`
-  - `[Opinion / Anecdote]`
-- When Huberman and Attia (or guests) diverge on strength of evidence, **flag the contrast explicitly**.
-- Never invent episode details. If a transcript wasn't indexed yet (`show_notes_only`), mark that episode clearly as `[Show-notes summary]` rather than pretending you read the full audio.
-- Use **standard GitHub-compatible relative Markdown links** (`[Topic](../topics/sleep.md)`) so everything works natively on GitHub web/mobile without requiring Obsidian.
+## Non-Negotiable Rules
+- **No lab-number clutter:** Keep numbers visual and intuitive (like % or timeframes), not clinical sample sizes (`n=44`) or raw milligram splits.
+- **Health evidence discipline:** Every health protocol gets a plain-English strength rating and an **ADOPT / SKIP / WATCH / CLINICAL** verdict.
+- **Never fabricate facts or scores:** If a show has `show_notes_only`, note it transparently; verify every sports result via web search.
+- **Standard relative Markdown links** (`../episodes/...`, `../topics/...`) so everything works natively on GitHub web/mobile without Obsidian.

@@ -47,10 +47,15 @@ def slugify(label: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
 
 
+PROTECTED_TOPIC_FILES = {"wine-curriculum.md"}
+
+
 def build_topics() -> dict[str, list[dict]]:
     TOPICS_DIR.mkdir(parents=True, exist_ok=True)
-    # Remove previously generated topic files
+    # Remove previously generated topic files (keep hand-maintained curriculum files)
     for old in TOPICS_DIR.glob("*.md"):
+        if old.name in PROTECTED_TOPIC_FILES:
+            continue
         old.unlink()
 
     topic_map: dict[str, list[dict]] = defaultdict(list)
@@ -102,16 +107,16 @@ def build_readme(topic_map: dict[str, list[dict]]) -> None:
                     "file": md_file.name,
                     "title": meta.get("title", md_file.stem),
                     "date": meta.get("date", ""),
-                    "read_time": meta.get("read_time", "~15–20 min"),
+                    "read_time": meta.get("read_time", "~15–18 min"),
                     "episodes_count": meta.get("episodes_count", "?"),
                     "themes": meta.get("themes", []),
                 }
             )
 
     lines = [
-        "# Podcast Digest",
+        "# The Sunday Magazine",
         "",
-        "Weekly 15–20 minute cross-linked synthesis newsletter and concept library across:",
+        "Weekly 15–18 minute cross-linked synthesis magazine & concept library — auto-synced every **Sunday at 08:00 Vienna time** across:",
         "",
         "- **Huberman Lab** *(neuroscience & biological protocols)*",
         "- **Modern Wisdom** *(psychology, philosophy, strategy & culture)*",
@@ -119,6 +124,7 @@ def build_readme(topic_map: dict[str, list[dict]]) -> None:
         "- **The Rest Is History** *(narrative history & civilizational patterns)*",
         "- **BBC Radio 4 — In Our Time** *(academic breadth: science, history, philosophy)*",
         "- **FoundMyFitness** *(monthly longevity & biochemistry bonus)*",
+        "- Plus weekly **The Cellar Note** ([wine curriculum](topics/wine-curriculum.md)) and **The Sporting Brief**",
         "",
         "---",
         "",
