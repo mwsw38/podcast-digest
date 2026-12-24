@@ -22,6 +22,8 @@ Every weekly issue (`issues/YYYY-Www.md`) uses this exact flow:
    read_time: "16 min"
    episodes_count: 8
    deck: "One crisp Liber-style teaser sentence listing the week's 4-5 highlights."
+   cover_story: 3
+   standfirst_1: "One or two plain sentences for the cover (also standfirst_2 to _4). See docs/design.md."
    themes: ["Longevity", "Neuroplasticity", "Philosophy", "History", "Geopolitics"]
    ---
    ```

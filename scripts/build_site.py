@@ -4,10 +4,13 @@ Build the self-contained, zero-dependency multi-week HTML edition of
 The Sunday Magazine from issues/*.md and episodes/*.md.
 
 Outputs (under site/):
-  - site/index.html                (latest issue + full archive dropdown & theme toggle)
+  - site/index.html                (latest issue: cover page, then the stories)
   - site/issues/<YYYY-Www>.html    (permanent archived HTML page for every past week)
   - site/episodes/<slug>.html      (clean reference card pages so internal links work offline)
-  - site/archive.html              (browseable archive of all past weeks & topics)
+  - site/archive.html              (all past issues)
+  - site/assets/, site/images/     (copied from assets/ and images/)
+
+Look and feel lives in assets/style.css. Layout rules: docs/design.md.
 
 Usage:
     python3 scripts/build_site.py
@@ -15,8 +18,11 @@ Usage:
 
 from __future__ import annotations
 
+import hashlib
 import html
 import re
+import shutil
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,10 +52,16 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
     return meta, body
 
 
+def curly(s: str) -> str:
+    """Typographic quotes on already-escaped text."""
+    s = re.sub(r"(^|[\s(\[—–*/])&quot;", r"\1“", s).replace("&quot;", "”")
+    return re.sub(r"(^|[\s(\[—–*“])&#x27;(?!\d)", r"\1‘", s).replace("&#x27;", "’")
+
+
 def render_inline(text: str, link_prefix: str = "") -> str:
     """Convert inline Markdown (bold, italic, code, links) to clean HTML."""
     # Escape HTML first
-    s = html.escape(text)
+    s = curly(html.escape(text))
 
     # Links [label](url)
     def repl_link(m: re.Match) -> str:
@@ -72,21 +84,23 @@ def render_inline(text: str, link_prefix: str = "") -> str:
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     # Italic
     s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
-    # Verdict pills inside tables
-    for word, cls in [
-        ("ADOPT", "pill-adopt"),
-        ("KEEP", "pill-adopt"),
-        ("SKIP", "pill-skip"),
-        ("WATCH", "pill-watch"),
-        ("CLINICAL", "pill-watch"),
-    ]:
-        s = re.sub(rf"<strong>{word}</strong>", f'<span class="pill {cls}">{word}</span>', s)
+    # Verdicts in the scorecard: plain words, red for "don't"
+    for word in ("ADOPT", "KEEP", "SKIP", "WATCH", "CLINICAL"):
+        cls = "verdict no" if word == "SKIP" else "verdict"
+        s = s.replace(f"<strong>{word}</strong>", f'<span class="{cls}">{word.capitalize()}</span>')
     return s
 
 
 def slug_id(text: str) -> str:
     # Same rule as GitHub, so one #anchor works in both the Markdown and the site.
     return re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
+
+
+def figure(name: str, caption: str, prefix: str, show_caption: bool = True) -> str:
+    kind = "colour" if "colour" in name else "mono"
+    cap = f"<figcaption>{render_inline(caption)}</figcaption>" if show_caption else ""
+    alt = html.escape(caption.split(". ")[0])
+    return f'<figure><img class="{kind}" src="{prefix}images/{name}" alt="{alt}" />{cap}</figure>'
 
 
 def markdown_to_html(md: str, link_prefix: str = "") -> str:
@@ -115,10 +129,14 @@ def markdown_to_html(md: str, link_prefix: str = "") -> str:
             lvl = len(m_h.group(1))
             txt = m_h.group(2).strip()
             hid = slug_id(txt)
-            if lvl == 2 and ("Pillar " in txt or "Cellar Note" in txt or "Sporting Brief" in txt):
-                out.append(f'<div class="kicker" id="{hid}">{render_inline(txt, link_prefix)}</div>')
-            else:
-                out.append(f'<h{lvl} id="{hid}">{render_inline(txt, link_prefix)}</h{lvl}>')
+            out.append(f'<h{lvl} id="{hid}">{render_inline(txt, link_prefix)}</h{lvl}>')
+            i += 1
+            continue
+
+        # Picture: ![caption](../images/file.jpg)
+        m_img = re.match(r"^!\[(.*)\]\((?:\.\./)?images/([^)]+)\)$", stripped)
+        if m_img:
+            out.append(figure(m_img.group(2), m_img.group(1), link_prefix))
             i += 1
             continue
 
@@ -128,7 +146,10 @@ def markdown_to_html(md: str, link_prefix: str = "") -> str:
             while i < n and lines[i].strip().startswith(">"):
                 q_lines.append(lines[i].strip().lstrip(">").strip())
                 i += 1
-            q_html = "<br />".join(render_inline(q, link_prefix) for q in q_lines)
+            quote, by = q_lines[0].strip('*" '), " ".join(q_lines[1:]).lstrip("—– ")
+            q_html = f'<span class="q">“{render_inline(quote, link_prefix)}”</span>'
+            if by:
+                q_html += f'<span class="by">{render_inline(by, link_prefix)}</span>'
             out.append(f"<blockquote>{q_html}</blockquote>")
             continue
 
@@ -145,7 +166,9 @@ def markdown_to_html(md: str, link_prefix: str = "") -> str:
             tbl.extend(f"<th>{render_inline(h, link_prefix)}</th>" for h in headers)
             tbl.append("</tr></thead><tbody>")
             for r in rows:
-                tbl.append("<tr>" + "".join(f"<td>{render_inline(c, link_prefix)}</td>" for c in r) + "</tr>")
+                tbl.append("<tr>" + "".join(
+                    f'<td data-h="{html.escape(h)}">{render_inline(c, link_prefix)}</td>' for h, c in zip(headers, r)
+                ) + "</tr>")
             tbl.append("</tbody></table></div>")
             out.append("".join(tbl))
             continue
@@ -179,269 +202,202 @@ def markdown_to_html(md: str, link_prefix: str = "") -> str:
     return "\n".join(out)
 
 
-CSS = """
-:root {
-  --bg: #f8f6f1;
-  --paper: #ffffff;
-  --ink: #1a1917;
-  --muted: #656058;
-  --border: #e5e0d5;
-  --accent: #1d4ed8;
-  --quote-bg: #f3efe6;
-  --adopt-bg: #dcfce7; --adopt-fg: #166534;
-  --skip-bg: #fef3c7; --skip-fg: #92400e;
-  --watch-bg: #dbeafe; --watch-fg: #1e40af;
-}
-[data-theme="dark"] {
-  --bg: #111110;
-  --paper: #191917;
-  --ink: #eceae4;
-  --muted: #9e988e;
-  --border: #2c2b27;
-  --accent: #60a5fa;
-  --quote-bg: #201f1c;
-  --adopt-bg: #14532d; --adopt-fg: #bbf7d0;
-  --skip-bg: #78350f; --skip-fg: #fde68a;
-  --watch-bg: #1e3a8a; --watch-fg: #bfdbfe;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-.topbar {
-  position: sticky; top: 0; z-index: 20;
-  background: var(--paper);
-  border-bottom: 1px solid var(--border);
-  padding: 12px 20px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-}
-.brand {
-  font-family: Georgia, "Iowan Old Style", serif;
-  font-weight: 700; font-size: 17px; letter-spacing: -0.01em;
-  color: var(--ink); text-decoration: none;
-}
-.nav-controls { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
-.nav-controls a, .nav-controls select, .nav-controls button {
-  background: var(--bg); color: var(--ink); border: 1px solid var(--border);
-  border-radius: 7px; padding: 6px 10px; font-size: 12.5px; text-decoration: none; cursor: pointer;
-}
-.nav-controls select { max-width: min(320px, 100%); text-overflow: ellipsis; }
-.nav-controls a:hover, .nav-controls button:hover { border-color: var(--accent); }
-.page { max-width: 780px; margin: 32px auto 64px; padding: 0 16px; }
-.sheet {
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 44px 48px;
-  box-shadow: 0 2px 14px rgba(0,0,0,0.03);
-}
-@media (max-width: 640px) { .sheet { padding: 26px 20px; border-radius: 10px; } }
-.masthead { text-align: center; padding-bottom: 28px; margin-bottom: 34px; border-bottom: 1px solid var(--border); }
-.meta-line { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted); }
-.masthead h1 {
-  font-family: Georgia, "Iowan Old Style", serif;
-  font-size: clamp(28px, 4.5vw, 38px); margin: 12px 0 14px; line-height: 1.15;
-}
-.deck {
-  font-family: Georgia, "Iowan Old Style", serif;
-  font-style: italic; font-size: 17px; color: var(--muted);
-  max-width: 620px; margin: 0 auto; line-height: 1.6;
-}
-.prose { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; font-size: 17px; line-height: 1.8; }
-.prose h1 { display: none; }
-.prose .kicker {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em;
-  color: var(--accent); margin: 36px 0 6px;
-}
-.prose h2 {
-  font-family: Georgia, serif; font-size: 23px; margin: 32px 0 10px; line-height: 1.3;
-}
-.prose h3 {
-  font-family: Georgia, serif; font-size: 25px; margin: 4px 0 10px; line-height: 1.25;
-}
-.prose h4 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted);
-  margin: 26px 0 10px;
-}
-.prose p { margin: 0 0 18px; }
-.prose hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0; }
-.prose blockquote {
-  margin: 22px 0; padding: 14px 20px;
-  border-left: 3px solid var(--accent); background: var(--quote-bg);
-  border-radius: 0 10px 10px 0; font-size: 16px;
-}
-.prose ul, .prose ol { margin: 0 0 20px; padding-left: 24px; }
-.prose li { margin-bottom: 10px; }
-.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-.prose code { font-family: ui-monospace, Menlo, monospace; font-size: 13.5px; background: var(--quote-bg); padding: 2px 5px; border-radius: 4px; }
-.table-wrap { overflow-x: auto; margin: 18px 0 26px; border: 1px solid var(--border); border-radius: 10px; }
-table {
-  width: 100%; border-collapse: collapse;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px;
-}
-th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
-th { background: var(--quote-bg); font-weight: 600; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; }
-tr:last-child td { border-bottom: 0; }
-.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; }
-.pill-adopt { background: var(--adopt-bg); color: var(--adopt-fg); }
-.pill-skip { background: var(--skip-bg); color: var(--skip-fg); }
-.pill-watch { background: var(--watch-bg); color: var(--watch-fg); }
-.archive-list { display: grid; gap: 14px; margin-top: 20px; }
-.archive-card {
-  display: block; text-decoration: none; color: inherit;
-  border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; background: var(--bg);
-}
-.archive-card:hover { border-color: var(--accent); }
-.archive-card h3 { font-family: Georgia, serif; margin: 6px 0; font-size: 19px; }
-.archive-card p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-"""
-
-THEME_JS = """
-<script>
+THEME_JS = """<script>
 (function(){
-  const saved = localStorage.getItem('tsm-theme');
-  if (saved) document.documentElement.setAttribute('data-theme', saved);
-  window.toggleTheme = function() {
-    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', cur);
-    localStorage.setItem('tsm-theme', cur);
+  var d=document.documentElement,s=null;
+  try{s=localStorage.getItem('tsm-theme')}catch(e){}
+  d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  window.toggleTheme=function(){
+    d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';
+    try{localStorage.setItem('tsm-theme',d.dataset.theme)}catch(e){}
   };
 })();
-</script>
-"""
+</script>"""
 
 
-def render_shell(title: str, inner_html: str, issues: list[dict], current_week: str | None, depth: int = 0) -> str:
-    prefix = "../" * depth
-    options = [] if current_week else ['<option value="" selected>Choose an issue…</option>']
-    for iss in issues:
-        sel = " selected" if iss["week"] == current_week else ""
-        options.append(f'<option value="{prefix}issues/{iss["week"]}.html"{sel}>{iss["week"]} — {html.escape(iss["title"])}</option>')
-    switcher = (
-        f'<select aria-label="Switch weekly issue" onchange="if(this.value)location.href=this.value">'
-        + "".join(options)
-        + "</select>"
-        if issues
-        else ""
-    )
+def nice_date(raw: str) -> str:
+    try:
+        d = date.fromisoformat(raw)
+    except ValueError:
+        return raw
+    return f"{d.day} {d:%B %Y}"
+
+
+def plain_title(title: str) -> str:
+    return re.sub(r"^Issue \d+\s*[—–-]\s*", "", title)
+
+
+def css_version() -> str:
+    return hashlib.sha1((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:8]
+
+
+def render_shell(title: str, inner_html: str, prefix: str = "", folio: str = "", cover: bool = False) -> str:
+    folio_html = f'<div class="folio">{folio}</div>' if folio else '<div class="folio" aria-hidden="true"></div>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>{html.escape(title)} — The Sunday Magazine</title>
-  <style>{CSS}</style>
+  <title>{html.escape(title)} | The Sunday Magazine</title>
   {THEME_JS}
+  <link rel="stylesheet" href="{prefix}assets/style.css?v={css_version()}" />
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="{prefix}index.html">The Sunday Magazine</a>
-    <div class="nav-controls">
-      {switcher}
-      <a href="{prefix}archive.html">All Issues ({len(issues)})</a>
-      <button type="button" onclick="toggleTheme()">Light / Dark</button>
-    </div>
-  </header>
-  <main class="page">
-    <article class="sheet">
-      {inner_html}
-    </article>
-  </main>
+<body class="{'cover' if cover else 'inner'}">
+  <div class="wrap">
+    <div class="bar"><a href="{prefix}archive.html">All issues</a><button type="button" onclick="toggleTheme()">Light or dark</button></div>
+    <a class="nameplate" href="{prefix}index.html">The Sunday Magazine</a>
+    {folio_html}
+    <main>
+{inner_html}
+    </main>
+    <footer class="foot"><a href="{prefix}index.html">Latest issue</a><a href="{prefix}archive.html">All issues</a></footer>
+  </div>
 </body>
 </html>
 """
 
 
+def headline(text: str) -> str:
+    """Headline text that never breaks inside a hyphenated word."""
+    s = re.sub(r"(\w+(?:-\w+)+)", r'<span class="nw">\1</span>', render_inline(text))
+    return re.sub(r"W(?=[a-z])", '<span class="w">W</span>', s)  # Bodoni leaves a gap after W
+
+
+def split_sections(body: str) -> list[dict]:
+    """Split an issue into its '## ' sections, each with headline, source line and text."""
+    out = []
+    for chunk in re.split(r"^## ", body, flags=re.M)[1:]:
+        raw, _, rest = chunk.partition("\n")
+        rest = re.sub(r"^---\s*$", "", rest, flags=re.M).strip()
+        sec = {"id": slug_id(raw.strip()), "label": re.sub(r"^Pillar \w+ · ", "", raw.strip()), "headline": "", "sub": "", "source": ""}
+        sec["kind"] = (
+            "essay" if raw.startswith("Pillar") else "brief" if re.match(r"The (Cellar|Sporting)", raw)
+            else "sources" if raw.startswith("Sources") else "keep"
+        )
+        m = re.match(r"### (.+)\n+", rest)
+        if m:
+            sec["headline"], _, sec["sub"] = m.group(1).strip().partition(" — ")
+            rest = rest[m.end():]
+        m = re.match(r"\*(?!\*)(.+)\*\s*\n+", rest)
+        if m:
+            sec["source"] = re.sub(r"^(Linking|From) ", "", m.group(1))
+            rest = rest[m.end():]
+        m = re.search(r"^!\[(.*)\]\((?:\.\./)?images/([^)]+)\)$", rest, re.M)
+        sec["image"] = (m.group(2), m.group(1)) if m else None
+        sec["body"] = rest
+        out.append(sec)
+    return out
+
+
+def render_cover(iss: dict, secs: list[dict], prefix: str) -> str:
+    essays = [s for s in secs if s["kind"] == "essay"]
+    if not essays:
+        return ""
+    n = int(iss["meta"].get("cover_story", 1)) - 1
+    lead = essays[n] if 0 <= n < len(essays) else essays[0]
+    stand = lambda s: render_inline(iss["meta"].get(f"standfirst_{essays.index(s) + 1}", ""))
+    pic = figure(*lead["image"], prefix, show_caption=False) if lead["image"] else ""
+    parts = [
+        f'<a class="lead" href="#{lead["id"]}"><div><p class="label">{render_inline(lead["label"])}</p>'
+        f'<h2>{headline(lead["headline"])}</h2><p>{stand(lead)}</p></div>{pic}</a>',
+        '<div class="trio">'
+        + "".join(
+            f'<a href="#{s["id"]}"><p class="label">{render_inline(s["label"])}</p><h3>{headline(s["headline"])}</h3><p>{stand(s)}</p></a>'
+            for s in essays if s is not lead
+        )
+        + "</div>",
+    ]
+    also = [
+        f'<a href="#{s["id"]}"><b>{"Three things worth keeping" if s["kind"] == "keep" else render_inline(s["label"].split(" · ")[0])}</b>{(" " + render_inline(s["headline"].split(":")[0])) if s["headline"] else ""}</a>'
+        for s in secs if s["kind"] in ("brief", "keep")
+    ]
+    if also:
+        parts.append(f'<nav class="also">{"".join(also)}</nav>')
+    return "\n".join(parts)
+
+
+def render_story(s: dict, prefix: str) -> str:
+    body = markdown_to_html(s["body"], prefix)
+    label = render_inline(s["label"])
+    sub = f'<p class="sub">{render_inline(s["sub"][:1].upper() + s["sub"][1:])}</p>' if s["sub"] else ""
+    if s["kind"] == "essay":
+        return (
+            f'<article class="story" id="{s["id"]}"><header><p class="label">{label}</p><h2>{headline(s["headline"])}</h2>{sub}</header>'
+            f'<div class="cols"><p class="side">Drawn from {render_inline(s["source"], prefix)}</p><div class="prose opens">{body}</div></div></article>'
+        )
+    if s["kind"] == "brief":
+        head = s["headline"] or s["label"].split(" · ")[0]
+        tag = label if s["headline"] else render_inline(s["label"].split(" · ")[-1])
+        return (
+            f'<article class="story" id="{s["id"]}"><header><p class="label">{tag}</p><h2>{render_inline(head)}</h2></header>'
+            f'<div class="prose">{body}</div></article>'
+        )
+    label = {"sources": "Sources", "keep": "Three things worth keeping"}[s["kind"]]
+    return f'<section class="story {s["kind"]}" id="{s["id"]}"><header><h2>{label}</h2></header><div class="prose plain">{body}</div></section>'
+
+
+def render_issue(iss: dict, prefix: str) -> str:
+    secs = split_sections(iss["body"])
+    briefs = "".join(render_story(s, prefix) for s in secs if s["kind"] == "brief")
+    html_out = [render_cover(iss, secs, prefix)]
+    html_out += [render_story(s, prefix) for s in secs if s["kind"] == "essay"]
+    if briefs:
+        html_out.append(f'<div class="back pair">{briefs}</div>')
+    html_out += [render_story(s, prefix) for s in secs if s["kind"] in ("keep", "sources")]
+    folio = f'<span>No. {html.escape(str(iss["issue_number"]))}</span><span>{nice_date(iss["date"])}</span><span>{html.escape(str(iss["read_time"]))} read</span>'
+    return render_shell(plain_title(iss["title"]), "\n".join(html_out), prefix, folio, cover=True)
+
+
 def main() -> int:
-    (SITE_DIR / "issues").mkdir(parents=True, exist_ok=True)
-    (SITE_DIR / "episodes").mkdir(parents=True, exist_ok=True)
+    for sub in ("issues", "episodes"):
+        (SITE_DIR / sub).mkdir(parents=True, exist_ok=True)
+    for sub in ("assets", "images"):
+        if (ROOT / sub).exists():
+            shutil.copytree(ROOT / sub, SITE_DIR / sub, dirs_exist_ok=True)
 
     issues: list[dict] = []
-    if ISSUES_DIR.exists():
-        for md_path in sorted(ISSUES_DIR.glob("*.md"), reverse=True):
-            meta, body = parse_frontmatter(md_path.read_text(encoding="utf-8"))
-            issues.append(
-                {
-                    "week": meta.get("week", md_path.stem),
-                    "issue_number": meta.get("issue_number", "?"),
-                    "title": meta.get("title", md_path.stem),
-                    "date": meta.get("date", ""),
-                    "read_time": meta.get("read_time", "~15 min"),
-                    "episodes_count": meta.get("episodes_count", "?"),
-                    "deck": meta.get("deck", ""),
-                    "themes": meta.get("themes", []),
-                    "body": body,
-                }
-            )
-
-    # Render each issue page (permanent archive) + latest to site/index.html
-    for idx, iss in enumerate(issues):
-        # Strip duplicate opening italic metadata & deck blockquote from body since masthead renders them
-        cleaned_body = re.sub(r"^#\s+.*\n+", "", iss["body"])
-        cleaned_body = re.sub(r"^\*Week .*?\*\n+", "", cleaned_body)
-        if iss["deck"]:
-            cleaned_body = re.sub(r"^>\s+.*?\n+", "", cleaned_body, count=1)
-
-        masthead = f"""
-        <div class="masthead">
-          <div class="meta-line">Issue No. {html.escape(str(iss['issue_number']))} &middot; {html.escape(iss['week'])} &middot; {html.escape(iss['date'])} &middot; {html.escape(str(iss['read_time']))} read</div>
-          <h1>{html.escape(iss['title'])}</h1>
-          <p class="deck">{html.escape(iss['deck'])}</p>
-        </div>
-        """
-
-        # Archived copy at site/issues/<week>.html (depth=1)
-        body_html_archived = f'<div class="prose">{markdown_to_html(cleaned_body, link_prefix="../")}</div>'
-        page_archived = render_shell(iss["title"], masthead + body_html_archived, issues, iss["week"], depth=1)
-        (SITE_DIR / "issues" / f"{iss['week']}.html").write_text(page_archived, encoding="utf-8")
-
-        # Latest issue copy at site/index.html (depth=0)
-        if idx == 0:
-            body_html_root = f'<div class="prose">{markdown_to_html(cleaned_body, link_prefix="")}</div>'
-            page_root = render_shell(iss["title"], masthead + body_html_root, issues, iss["week"], depth=0)
-            (SITE_DIR / "index.html").write_text(page_root, encoding="utf-8")
-
-    # Render episode cards
-    if EPISODES_DIR.exists():
-        for ep_path in sorted(EPISODES_DIR.glob("*.md")):
-            meta, body = parse_frontmatter(ep_path.read_text(encoding="utf-8"))
-            title = meta.get("title", ep_path.stem)
-            header = f"""
-            <div class="masthead">
-              <div class="meta-line">{html.escape(meta.get('show', ''))} &middot; {html.escape(meta.get('date', ''))} &middot; {html.escape(meta.get('duration', ''))}</div>
-              <h1>{html.escape(title)}</h1>
-              <p class="deck">{html.escape(meta.get('one_liner', ''))}</p>
-            </div>
-            """
-            ep_html = header + f'<div class="prose">{markdown_to_html(body, link_prefix="../")}</div>'
-            page = render_shell(title, ep_html, issues, meta.get("issue"), depth=1)
-            (SITE_DIR / "episodes" / f"{ep_path.stem}.html").write_text(page, encoding="utf-8")
-
-    # Render archive page
-    cards = []
-    for iss in issues:
-        cards.append(
-            f"""<a class="archive-card" href="issues/{iss['week']}.html">
-              <div class="meta-line">Issue {html.escape(str(iss['issue_number']))} &middot; {html.escape(iss['week'])} &middot; {html.escape(iss['date'])} &middot; {html.escape(str(iss['read_time']))}</div>
-              <h3>{html.escape(iss['title'])}</h3>
-              <p>{html.escape(iss['deck'])}</p>
-            </a>"""
+    for md_path in sorted(ISSUES_DIR.glob("*.md"), reverse=True):
+        meta, body = parse_frontmatter(md_path.read_text(encoding="utf-8"))
+        issues.append(
+            {
+                "week": meta.get("week", md_path.stem),
+                "issue_number": meta.get("issue_number", "?"),
+                "title": meta.get("title", md_path.stem),
+                "date": meta.get("date", ""),
+                "read_time": meta.get("read_time", "15 min"),
+                "deck": meta.get("deck", ""),
+                "meta": meta,
+                "body": body,
+            }
         )
-    archive_inner = (
-        '<div class="masthead"><div class="meta-line">Complete Archive</div>'
-        '<h1>All Weekly Issues</h1>'
-        f'<p class="deck">{len(issues)} issue{"s" if len(issues) != 1 else ""} published. Every Sunday at 08:00 Vienna time, a new edition joins the top while all previous weeks stay permanently archived.</p></div>'
-        '<div class="archive-list">' + "\n".join(cards) + "</div>"
+
+    for idx, iss in enumerate(issues):
+        (SITE_DIR / "issues" / f"{iss['week']}.html").write_text(render_issue(iss, "../"), encoding="utf-8")
+        if idx == 0:
+            (SITE_DIR / "index.html").write_text(render_issue(iss, ""), encoding="utf-8")
+
+    for ep_path in sorted(EPISODES_DIR.glob("*.md")):
+        meta, body = parse_frontmatter(ep_path.read_text(encoding="utf-8"))
+        title = meta.get("title", ep_path.stem)
+        body = re.sub(r"^#\s+.*\n+", "", body)
+        body = re.sub(r"^- \*\*Show:\*\*.*\n", "", body, flags=re.M)  # already in the header
+        inner = (
+            f'<article class="story" style="border:0;margin-top:0"><header><p class="label">{render_inline(meta.get("show", ""))}</p>'
+            f'<h2 style="font-size:clamp(32px,4.6vw,56px)">{render_inline(title)}</h2><p class="sub">{render_inline(meta.get("one_liner", ""))}</p></header>'
+            f'<div class="cols"><p class="side">{nice_date(meta.get("date", ""))}<br />{html.escape(meta.get("duration", ""))}</p>'
+            f'<div class="prose">{markdown_to_html(body, "../")}</div></div></article>'
+        )
+        (SITE_DIR / "episodes" / f"{ep_path.stem}.html").write_text(render_shell(title, inner, "../"), encoding="utf-8")
+
+    rows = "".join(
+        f'<a class="issue" href="issues/{i["week"]}.html"><div class="n">No. {html.escape(str(i["issue_number"]))}<br />{nice_date(i["date"])}</div>'
+        f'<div><h2>{render_inline(plain_title(i["title"]))}</h2><p>{render_inline(i["deck"])}</p></div></a>'
+        for i in issues
     )
-    (SITE_DIR / "archive.html").write_text(render_shell("Archive", archive_inner, issues, None, depth=0), encoding="utf-8")
+    (SITE_DIR / "archive.html").write_text(
+        render_shell("All issues", f'<h1 class="pagehead">All issues</h1>{rows}'), encoding="utf-8"
+    )
 
     print(f"Built HTML site: {len(issues)} issue(s) -> site/index.html, site/issues/, site/archive.html")
     return 0

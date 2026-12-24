@@ -4,6 +4,7 @@ Weekly 15–18 minute cross-linked synthesis magazine & concept library for Mart
 
 ## Authoritative Specs
 - **Shows & feeds:** `config/shows.json`
+- **Look, cover fields & pictures:** `docs/design.md` *(read before writing any issue)*
 - **Voice, structure & pillars:** `docs/style-brief.md` *(read before writing any issue)*
 - **Progressive wine lessons:** `topics/wine-curriculum.md` *(take the next `[ ]` item and mark `[x]` with the week code)*
 
