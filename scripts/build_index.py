@@ -107,7 +107,7 @@ def build_readme(topic_map: dict[str, list[dict]]) -> None:
                     "file": md_file.name,
                     "title": meta.get("title", md_file.stem),
                     "date": meta.get("date", ""),
-                    "read_time": meta.get("read_time", "~15–18 min"),
+                    "read_time": meta.get("read_time", "15 min"),
                     "episodes_count": meta.get("episodes_count", "?"),
                     "themes": meta.get("themes", []),
                 }
@@ -116,7 +116,7 @@ def build_readme(topic_map: dict[str, list[dict]]) -> None:
     lines = [
         "# The Sunday Magazine",
         "",
-        "Weekly 15–18 minute cross-linked synthesis magazine & concept library — auto-synced every **Sunday at 08:00 Vienna time** across:",
+        "Weekly 15 minute cross-linked synthesis magazine & concept library — auto-synced every **Sunday at 08:00 Vienna time** across:",
         "",
         "- **Huberman Lab** *(neuroscience & biological protocols)*",
         "- **Modern Wisdom** *(psychology, philosophy, strategy & culture)*",

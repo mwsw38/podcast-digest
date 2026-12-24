@@ -1,3 +1,5 @@
+> **Old draft, kept for history. Do not copy this style.** The model is `issues/2026-W52.md`.
+
 # Writing Style & Layout Comparison (Week 52, Dec 2026)
 
 Compare **Style A (The Sunday Essayist)** vs. **Style B (The Intelligence Briefing)** using the exact same verified material from this week's episodes:

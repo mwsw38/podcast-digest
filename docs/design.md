@@ -10,6 +10,7 @@ The site should read as a printed magazine: white paper, black ink, one red, lar
 - An essay headline may use one " — ": the part after it becomes the subtitle. Keep the headline under about 8 words.
 
 ## Pictures
+- A picture must show something the text beside it talks about. Place it directly before that paragraph, never as decoration.
 - Only public-domain work (engravings, paintings, old photographs, normally published before 1900) from Project Gutenberg, Wikimedia Commons or a museum's open collection. Check the source page says public domain. Never AI images, stock photos or podcast artwork.
 - Name colour pictures `*-colour.jpg`; everything else is treated as black and white and inverted in dark mode. Clean the paper background to white. Keep each file under 250 KB.
 - No suitable picture? Leave it out. The cover works without one.

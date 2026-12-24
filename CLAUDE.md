@@ -1,8 +1,9 @@
 # CLAUDE.md — The Sunday Magazine (`podcast-digest`)
 
-Weekly 15–18 minute cross-linked synthesis magazine & concept library for Martin.
+Weekly 15 minute cross-linked synthesis magazine & concept library for Martin.
 
 ## Authoritative Specs
+If the scheduled prompt disagrees with the files below, **the files win**. `issues/2026-W52.md` is the approved model for voice and format: read it in full before writing, and copy its structure exactly.
 - **Shows & feeds:** `config/shows.json`
 - **Look, cover fields & pictures:** `docs/design.md` *(read before writing any issue)*
 - **Voice, structure & pillars:** `docs/style-brief.md` *(read before writing any issue)*
@@ -17,12 +18,13 @@ Weekly 15–18 minute cross-linked synthesis magazine & concept library for Mart
 3. Inspect `data/raw/<YYYY-Www>/manifest.json` and read the fetched `.txt` transcripts.
 4. Search the past 7 days of sports news for **The Sporting Brief** (Football/Champions League, F1, Tennis, Chess, NBA, UFC + 1 global highlight one-liner if warranted).
 5. Check `topics/wine-curriculum.md` for the next unchecked **Cellar Note** lesson and mark it `[x] (<YYYY-Www>)`.
-6. Write the complete ~15–18 minute issue in `issues/<YYYY-Www>.md` strictly following `docs/style-brief.md` + compact episode reference cards in `episodes/<slug>.md`.
+6. Write the complete ~15 minute issue in `issues/<YYYY-Www>.md` strictly following `docs/style-brief.md` + compact episode reference cards in `episodes/<slug>.md`.
 7. Rebuild concept hubs, `README.md`, and the multi-week HTML magazine (`site/`):
    ```bash
    python3 scripts/build_index.py
    python3 scripts/build_site.py
    ```
+   Then run `python3 scripts/check_style.py`. Fix everything it reports and rebuild before committing.
 8. Commit with a clear message (`Publish Issue NN (YYYY-Www)`) and push to `main`.
 
 ## Non-Negotiable Rules

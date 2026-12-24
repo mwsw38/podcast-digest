@@ -1,6 +1,6 @@
 # The Sunday Magazine
 
-Weekly 15–18 minute cross-linked synthesis magazine & concept library — auto-synced every **Sunday at 08:00 Vienna time** across:
+Weekly 15 minute cross-linked synthesis magazine & concept library — auto-synced every **Sunday at 08:00 Vienna time** across:
 
 - **Huberman Lab** *(neuroscience & biological protocols)*
 - **Modern Wisdom** *(psychology, philosophy, strategy & culture)*

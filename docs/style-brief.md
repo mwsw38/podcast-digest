@@ -1,11 +1,22 @@
 # Editorial Style Brief — *The Sunday Magazine*
 
+The approved model is `issues/2026-W52.md`. Match its voice, headings and layout.
+
 This document is the single source of truth for tone, structure, length, and quality bar for every weekly issue of **The Sunday Magazine**.
 
 ## 1. Voice & Reading Feel
-- **Target length:** **15–18 minutes (~3,200–4,000 words)** — dense enough to feel genuinely rewarding over Sunday coffee, tight enough to finish in one calm sitting.
+- **Target length:** about 15 minutes (2,700–3,600 words). Stop when the material runs out; never pad to reach a number.
 - **Editorial spirit:** Cultured, calm, witty, restrained magazine prose (*The Liber*'s poise + *The Economist* / narrative essay clarity, expanded to real 15-minute depth). Never hypey, never textbook-dry, never robotic bullet lists.
 - **No lab-number clutter:** Do **not** include clinical sample sizes (`n = 44`), obscure milligram splits, or raw blood-panel minutiae unless a number is **immediately visual and intuitive** (e.g., *"60% sits inside your bones,"* *"wrote it in six weeks,"* *"a 48-hour window vs. a whole month"*).
+- **Plain prose (Issue 01 is the model):**
+  - Write like a good human magazine writer talking to one reader. Open each essay on a person, a scene or a fact, never on a claim about the week's podcasts.
+  - Almost no em dashes: use a comma, a full stop or a new sentence. Aim for fewer than five in an issue.
+  - No bold inside paragraphs.
+  - Avoid "It isn't X, it's Y", groups of three for rhythm, rhetorical one-line endings, and invented labels in quotation marks.
+  - Avoid stock words: unpack, dive, landscape, game-changer, compounding, quiet(ly), sharp, crisp, crucially, striking, mental model, high-leverage, "Here is the thing".
+  - Headlines are short and concrete, and say what the story is about: "Rare Earths Are Not Rare", "The Six Weeks That Made Christmas".
+  - Say who said it. Keep the speaker's opinion apart from established fact, and never add a detail the source did not give.
+  - Read it aloud before publishing. Rewrite anything you would not say to a friend.
 - **Focus on what compounds:** Key findings, memorable mental models, cross-show connections, general knowledge worth retelling, and adoptable real-life protocols.
 - **Cross-link first, stand-alone cleanly second:** Weave episodes together whenever a genuine conceptual thread connects them across shows (or back to past issues). Never force fake links — let great standalone facts/stories shine on their own.
 
@@ -30,7 +41,7 @@ Every weekly issue (`issues/YYYY-Www.md`) uses this exact flow:
 2. **Masthead & Opening Deck** — Issue number, week dates, estimated read time, and the single crisp teaser sentence.
 3. **Pillar I · Body & Longevity** *(Huberman Lab × Peter Attia Drive × FoundMyFitness)*
    - Flowing narrative essay (~800–1,000 words) contrasting mechanisms vs. clinical reality.
-   - Followed immediately by the plain-English **Real-Life Protocol Scorecard** table (`Protocol / Idea | Strength | Verdict (ADOPT / SKIP / WATCH / CLINICAL) | What to Actually Do`).
+   - Followed immediately by the plain-English table headed `#### Worth doing?` (`What | Evidence | Verdict (ADOPT / SKIP / WATCH / CLINICAL) | In practice`).
 4. **Pillar II · Mind & How to Live** *(Modern Wisdom × Huberman)*
    - Narrative synthesis (~700–900 words) on psychology, philosophy, habits, and decision-making, plus 1 crisp pull-quote.
    - Auto-triage rule: give deep space to high-signal guests; fold lighter/compilation episodes into 1 sharp paragraph (or skip if pure filler).

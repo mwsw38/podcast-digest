@@ -1,3 +1,5 @@
+> **Old draft, kept for history. Do not copy this style.** The model is `issues/2026-W52.md`.
+
 # The Sunday Synthesis — Hybrid v2 Test Edition *(Sample Excerpt)*
 
 *Issue No. 01 · Week 52 · December 2026 · ~6 min sample excerpt (full weekly edition scales to ~15–20 min)*
