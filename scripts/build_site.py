@@ -334,6 +334,7 @@ def render_shell(title: str, inner_html: str, issues: list[dict], current_week: 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>{html.escape(title)} — The Sunday Magazine</title>
   <style>{CSS}</style>
   {THEME_JS}
