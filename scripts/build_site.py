@@ -76,6 +76,7 @@ def render_inline(text: str, link_prefix: str = "") -> str:
         return f'<a href="{href}"{target}>{label}</a>'
 
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, s)
+    s = re.sub(r"\b(L-[Tt]hreonate)\b", r'<span class="nw">\1</span>', s)  # never split after "L-"
     # Inline code
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     # Bold + italic

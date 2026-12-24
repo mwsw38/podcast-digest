@@ -16,6 +16,6 @@ one_liner: "The 17 'rare earth' metals aren't actually rare in the crust — mod
 - **Episode page:** [BBC Radio 4](https://www.bbc.co.uk/programmes/m0034mg5)
 
 ## Key General-Knowledge Takeaways
-- **The spice of modern industry:** 17 metals essential in tiny pinches for wind turbines, EV motors, solar panels, microchips, drones, satellites, robotics, and even car seatbelt motors.
+- **The spice of modern industry:** 17 metals essential in tiny pinches for wind turbines, solar panels, microchips, drones, satellites, robotics, and even seatbelts.
 - **Not actually rare:** Abundant across the Earth's crust, but dispersed in low concentrations inside complex ores — originally named after a strange rock mined near the Swedish village of **Ytterby** (yielding *Yttrium* and inspiring four element names).
 - **The real geopolitical chokepoint:** Separating, refining, and recycling them is chemically harsh and environmentally heavy — so power belongs to the nations willing to build refining capacity, not merely those with raw deposits.

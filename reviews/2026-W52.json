@@ -1,0 +1,50 @@
+{
+  "week": "2026-W52",
+  "reviewer": "separate agent",
+  "independent": true,
+  "date": "2026-12-24",
+  "fingerprint": "e0e7c3e3e391a63a",
+  "scores": {
+    "works": 25,
+    "layout": 14,
+    "pictures": 9,
+    "facts": 19,
+    "writing": 17,
+    "complete": 5
+  },
+  "blockers": [],
+  "claims_checked": [
+    "Magnesium: 60% in bone, 300 enzyme systems, serum test unreliable, signs of shortage, sweat belief reversed, most people fall short: confirmed in Attia transcript",
+    "L-threonate: Attia takes it, 'very interesting', small studies, over-45s gained more in memory, anxiety no better than placebo, unclear effect on him, costs more: confirmed in Attia transcript, but the anxiety trial is reported selectively",
+    "2026 trial in poor sleepers aged 18-45: PubMed abstract confirms cognition gain and no tracker sleep difference; a correction was published in October 2026, content not seen",
+    "Table, enough magnesium: foods and kidney warning confirmed in Attia transcript; 'a cheap one will do' is too loose because of oxide",
+    "Table, cramps: Cochrane abstract on PubMed confirms little benefit in older adults; Attia's view confirmed in transcript",
+    "Table, L-threonate: labelled as the magazine's own verdict; trial confirmed on PubMed",
+    "Table, migraines: IV meta-analysis and tablets reducing frequency confirmed in Attia transcript; 'has to be a drip' overstates it",
+    "Table, psychedelic therapy: warning on schizophrenia and bipolar family history, ketamine included, confirmed in Huberman transcript",
+    "Dölen: anesthesia analogy, window lengths, octopus experiment, stroke trial with Hopkins, 2.5 weeks of therapy: confirmed in Huberman transcript; mouse study confirmed on PubMed",
+    "Thomson: cold plunge friends, addiction to routine, tarache, Broics, Puritan guilt, bread and cheese, hedonic calculus, Girard, friendship quote, fewer friends more often: confirmed in transcript; Oxford teaching by web search",
+    "Hawk: femur, 540, non-union, second surgery, stopped drinking, both quotes, not pride: confirmed in transcript",
+    "Manson and Johnson: wording confirmed in transcript, speakers confirmed by manifest timestamps",
+    "Dickens: age 31, forged signature, 1841 notice, prison at twelve, blacking factory, servants, Seymour, just over six weeks, December 19, sold out by Christmas Eve, Albert, first card: confirmed in Rest Is History transcripts; Seymour's money and personal troubles by web search",
+    "Holland: protest, single day off, minimum wage line, Rome as tyrannosaur, Habsburgs to Napoleon, China: confirmed in Modern Wisdom transcript",
+    "Rare earths: 17 metals, spice, Ytterby, uses: confirmed in BBC show notes; IEA 60% and 91% for 2024 confirmed by web search",
+    "Chess: Istanbul December 26-30, Carlsen defending both titles, Sindarov 19th champion on December 10: confirmed by web search; illness rests on a chess.com report that he looked visibly sick after his December 18 match",
+    "Formula 1: Vasseur December 14, Cowell December 21, Antonelli champion, Verstappen Abu Dhabi December 6 and Daytona: confirmed by web search; the date of Hamilton's remark was not confirmed",
+    "Football: Arsenal 3-2 United on December 20, United bottom, pressure on Pochettino, Inter 48 goals in 16: confirmed by web search",
+    "Tennis: Rybakina award and two majors, Zverev first German man to end a season No. 1: confirmed by web search"
+  ],
+  "findings": [
+    "facts: 'To stop one in progress, it has to be a drip in hospital.' Reads as if nothing else stops a migraine. Attia only compared IV with oral magnesium. Say that tablets will not stop an attack under way, that only IV magnesium has been shown to, and that ordinary migraine medicine is a separate matter for a doctor.",
+    "facts: 'a cheap one will do' and 'buy the cheap kind' do not exclude magnesium oxide, which Attia calls 'very poorly absorbed' and not for replacing magnesium. Name glycinate, citrate or chloride and say not oxide.",
+    "facts: 'In another, it did no better than a placebo for anxiety.' The same trial improved executive function and a cognitive composite, which Attia calls significant. Add that. Also check the October 2026 correction to the linked trial (10.3389/fnut.2026.2010644).",
+    "facts: 'this week Lewis Hamilton said the 2026 engine was short of power from the start.' The remarks found date from after the Qatar race, before Abu Dhabi. Drop 'this week' or cite a dated source.",
+    "facts: cover line 'Most of us could use more magnesium' states Attia's opinion as fact. He also says 'we really don't know' how common deficiency is, with estimates of 10 to 30%. Attribute it.",
+    "facts: the rare earth card says 'car seatbelt motors' and 'EV motors'; the BBC notes say only 'seatbelts' and do not mention EV motors.",
+    "writing: 'China mines about 60% of the rare earths used in magnets. in 2024 it refined about 90%' has a lower-case 'in' after a full stop.",
+    "writing: the first essay opens on the week's podcasts ('On Monday two health podcasts each gave an episode...'), which the style brief forbids. Open on the octopus or a fact about magnesium.",
+    "writing: the Dickens essay ends with a paragraph on Rome and China that has left its subject. Cut it or move it so that the essay ends on Dickens.",
+    "pictures: the Scrooge and Cratchit picture sits before a paragraph that names neither. Move it one paragraph down, before 'Tom Holland, who presents the show'.",
+    "layout: 'L-threonate' breaks after 'L-' on the phone and in the desktop table. Use a non-breaking hyphen."
+  ]
+}
