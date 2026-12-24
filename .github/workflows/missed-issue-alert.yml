@@ -29,7 +29,7 @@ jobs:
         if: failure() || inputs.send_test
         env:
           GH_TOKEN: ${{ github.token }}
-          TITLE: ${{ inputs.send_test && 'Test alert: The Sunday Magazine' || 'The Sunday Magazine did not publish this week' }}
+          TITLE: ${{ inputs.send_test && 'Test alert for The Sunday Magazine' || 'The Sunday Magazine did not publish this week' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           { cat result.txt 2>/dev/null || echo "The check itself failed to run."
