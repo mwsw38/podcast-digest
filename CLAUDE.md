@@ -9,7 +9,7 @@ Weekly 15–18 minute cross-linked synthesis magazine & concept library for Mart
 
 ## Weekly Workflow (Runs Every Sunday 08:00 Europe/Vienna)
 1. Pull latest: `git pull --rebase origin main`.
-2. Fetch the last 7 days of RSS episodes + free public transcripts:
+2. Fetch new RSS episodes + free public transcripts (it reaches back to the last issue by itself; skip episodes that already have a card):
    ```bash
    python3 scripts/fetch_week.py --days 7
    ```
@@ -27,5 +27,8 @@ Weekly 15–18 minute cross-linked synthesis magazine & concept library for Mart
 ## Non-Negotiable Rules
 - **No lab-number clutter:** Keep numbers visual and intuitive (like % or timeframes), not clinical sample sizes (`n=44`) or raw milligram splits.
 - **Health evidence discipline:** Every health protocol gets a plain-English strength rating and an **ADOPT / SKIP / WATCH / CLINICAL** verdict.
+- **Say when a finding is from animals.** Name it in the sentence itself ("in mice"), not only in the scorecard. Write "suggests", not "proves", for a single study.
+- **Check for newer evidence** (PubMed or web search) before a health verdict, above all when the episode is a rebroadcast.
+- **Failed feeds:** if `fetch_week.py` exits with an error, retry it. If a feed still fails, say so in the issue.
 - **Never fabricate facts or scores:** If a show has `show_notes_only`, note it transparently; verify every sports result via web search.
 - **Standard relative Markdown links** (`../episodes/...`, `../topics/...`) so everything works natively on GitHub web/mobile without Obsidian.
