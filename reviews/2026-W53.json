@@ -1,0 +1,51 @@
+{
+  "week": "2026-W53",
+  "reviewer": "separate agent",
+  "independent": true,
+  "date": "2027-01-01",
+  "fingerprint": "2b670c292c53d130",
+  "scores": {
+    "works": 25,
+    "layout": 14,
+    "pictures": 9,
+    "facts": 21,
+    "writing": 18,
+    "complete": 5
+  },
+  "blockers": [],
+  "claims_checked": [
+    "Huberman's hip, Parisi's four to five out of ten, about ten gentle movements, better the next day: transcript 58:27-59:49",
+    "Collagen turnover 300-500 days, fibroblasts and collagenase, seven or eight makes it worse, soft ball before roller: transcript 25:56-32:10, 46:20, 58:27",
+    "Worth doing? gentle stretching: transcript 54:42-55:20 (four or five, five to 30 seconds); rat study of resolvin D1 confirmed on PubMed (10.1002/jcp.25263), correctly labelled as animal work",
+    "Worth doing? knee behind the hip: transcript 23:14-24:07 (Starrett, at least once a day, at least five seconds)",
+    "Worth doing? skipping or bouncing: transcript 01:11:19-01:13:40 (McMillan, 20-30 seconds after walking; Parisi's bouncing)",
+    "Worth doing? foam rolling: transcript 45:23-46:42; meta-analysis on PubMed (10.3389/fphys.2019.00376) found small gains in flexibility and muscle pain",
+    "Worth doing? hands-on fascia treatment: PubMed (10.3389/fmed.2021.697986), eight small trials, modest gain in pain and function, low quality",
+    "Langevin study about 20% less sliding, ultrasound, passive bending: PubMed (10.1186/1471-2474-12-203)",
+    "2026 review, two sliding studies in opposite directions, fascia thicker and stiffer: PubMed (10.1186/s40798-026-01064-3)",
+    "Williamson's friend, 14 months, fading affect bias, diary example, pull-quote, borrowed authority, two paragraphs: transcript 01:14-10:55",
+    "Lewis Corse on relief, the dog, behavioral activation, teenage habit, short stories: happyscribe transcript of #1194",
+    "Oliver Twist February 1837, Poor Law of 1834, Bob Fagin, William Sykes, Ruth Richardson, Victoria and Melbourne, the empty tomb, Anatomy Act 1832: transcript of #735",
+    "Manchester August 1857, Ternan 18 and Dickens 45, Doncaster, blocked door, £600, Charley, Katie's quotation, Punch, Peckham, Tringham, Chesterton: transcript of #736; 2019 letters also confirmed by web search",
+    "Dracula quotations, Piccadilly scene, limits on his powers, fifty boxes, the killing: full text of the novel; themes: BBC program notes in manifest.json",
+    "Chess: Carlsen's tenth blitz title and 22nd world title, Sivanandan's silver at 11 and record, Zhu Jiner, Pranav Venkatesh with Carlsen second: web search (FIDE, ChessBase, Chess.com)",
+    "Basketball: 93-91 with 41 points, Finals rematch, 116-108 with Jokic triple-double, 131-85: web search (NBA.com, ESPN, Yahoo)",
+    "Football: Fulham 0-4 Brighton, Villa 2-0 Leeds, Everton 0-2 Sunderland: web search",
+    "Tennis: United Cup starts January 1 in Perth and Sydney, United States top seeds: web search",
+    "Darts: Littler 4-1 Dekker on December 29: web search (Sky Sports)",
+    "Pictures: Cruikshank's Water Colours, 1903, Project Gutenberg 49683; both shown and discussed beside the text; Holland's childhood fear is in the transcript of #735"
+  ],
+  "findings": [
+    "Facts: 'Huberman is careful not to' tells half the story. He calls the study correlative, then says improving the sliding can reduce pain and that relieving adhesions is a good thing for pain (44:30-45:06). Add that he still thinks it helps.",
+    "Facts: 'Readers of the day would have understood' states Tom Holland's reading of the empty tomb as fact. Attribute it to him; the show says 'almost certainly'.",
+    "Facts: 'Dickens did not forbid the others to see her' drops the word 'explicitly', which the source and the card both have. Restore it.",
+    "Facts: 'which wrecked the kitchen' is stronger than the source, which says treats everywhere, just a mess. Say it made a mess of the kitchen.",
+    "Facts: 'he wants to get the trains right' is a motive the novel does not give. Cut it or mark it as a guess.",
+    "Facts: 'Dracula is caught by a woman with a typewriter' overstates it; the essay itself says her typing lets the others see the pattern. Say she helps to catch him.",
+    "Writing: after 'Holland still comes down on his side', 'He found a barrister' reads as if Holland did. Write 'Dickens found'.",
+    "Writing: the headline promises a stiff back, but the opening story and the two daily exercises are about the hip. Use 'Go Easy on a Stiff Body' or say early how the hip leads to the back.",
+    "Writing: 'Two days earlier Williamson had talked to' gives the release date as the date of the conversation. Write 'In an episode two days earlier'.",
+    "Layout: in dark mode the colour pictures fade into an oval that hides their edges, and the correction note is indented unlike the note above it.",
+    "Pictures: the cover picture looks a little soft at desktop width. The file is 1068 pixels wide, so the softness is in the scan or its cleaning; use a sharper source if one exists."
+  ]
+}
