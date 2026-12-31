@@ -16,11 +16,12 @@ Weekly 15 minute cross-linked synthesis magazine & concept library — auto-sync
 
 | Week | Edition | Episodes | Read Time | Key Themes |
 |---|---|---|---|---|
+| `2026-W53` | [Issue 02 — Fascia, Fading Grief and Dracula at Noon](issues/2026-W53.md) | 6 | 15 min | Physiology, Longevity, Psychology, Habits, History, Literature, Wine, Sports |
 | `2026-W52` | [Issue 01 — Dickens, Magnesium and Rare Earths](issues/2026-W52.md) | 9 | 14 min | Longevity, Neuroplasticity, Philosophy, History, Geopolitics, Wine, Sports |
 
 ## Concept Hubs
 
-[Psychology](topics/psychology.md) (4) · [Habits](topics/habits.md) (3) · [Civilizations](topics/civilizations.md) (2) · [History](topics/history.md) (2) · [Longevity](topics/longevity.md) (2) · [Philosophy](topics/philosophy.md) (2) · [Sleep](topics/sleep.md) (2) · [Geopolitics](topics/geopolitics.md) (1) · [Neuroplasticity](topics/neuroplasticity.md) (1) · [Science](topics/science.md) (1) · [Supplements](topics/supplements.md) (1)
+[Psychology](topics/psychology.md) (6) · [Habits](topics/habits.md) (5) · [History](topics/history.md) (4) · [Longevity](topics/longevity.md) (3) · [Victorian Era](topics/victorian-era.md) (3) · [Civilizations](topics/civilizations.md) (2) · [Literature](topics/literature.md) (2) · [Philosophy](topics/philosophy.md) (2) · [Sleep](topics/sleep.md) (2) · [Biography](topics/biography.md) (1) · [Decision Making](topics/decision-making.md) (1) · [Focus](topics/focus.md) (1) · [Geopolitics](topics/geopolitics.md) (1) · [Gothic Fiction](topics/gothic-fiction.md) (1) · [Mobility](topics/mobility.md) (1) · [Neuroplasticity](topics/neuroplasticity.md) (1) · [Physiology](topics/physiology.md) (1) · [Science](topics/science.md) (1) · [Supplements](topics/supplements.md) (1)
 
 ---
 
