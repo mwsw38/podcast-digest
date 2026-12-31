@@ -15,6 +15,7 @@ If the scheduled prompt disagrees with the files below, **the files win**. `issu
    ```bash
    python3 scripts/fetch_week.py --days 7
    ```
+   **No sources, no issue.** If the feeds cannot be reached, or fewer than half of the episodes have a transcript, stop: publish nothing and tell Martin what failed. Never write from memory, from titles or from general knowledge about a show.
 3. Inspect `data/raw/<YYYY-Www>/manifest.json` and read the fetched `.txt` transcripts.
 4. Search the past 7 days of sports news for **The Sporting Brief** (Football/Champions League, F1, Tennis, Chess, NBA, UFC + 1 global highlight one-liner if warranted).
 5. Check `topics/wine-curriculum.md` for the next unchecked **Cellar Note** lesson and mark it `[x] (<YYYY-Www>)`.
@@ -24,7 +25,7 @@ If the scheduled prompt disagrees with the files below, **the files win**. `issu
    python3 scripts/build_index.py
    python3 scripts/build_site.py
    ```
-8. **Quality gate (`docs/quality-gate.md`), never skipped:** run `python3 scripts/quality_gate.py` and fix everything. Then have one independent reviewer (a separate agent, not the writer) score the issue. It needs 90 out of 100 and no blockers. Fix and review again until it passes.
+8. **Quality gate (`docs/quality-gate.md`), never skipped:** run `python3 scripts/check_sources.py` and `python3 scripts/quality_gate.py` and fix everything. Then have one independent reviewer (a separate agent, not the writer) score the issue. It needs 90 out of 100 and no blockers. Fix and review again until it passes.
 9. Commit with a clear message (`Publish Issue NN (YYYY-Www)`) and push to `main`.
 
 ## Non-Negotiable Rules
@@ -32,6 +33,7 @@ If the scheduled prompt disagrees with the files below, **the files win**. `issu
 - **Health evidence discipline:** Every health protocol gets a plain-English strength rating and an **ADOPT / SKIP / WATCH / CLINICAL** verdict.
 - **Say when a finding is from animals.** Name it in the sentence itself ("in mice"), not only in the scorecard. Write "suggests", not "proves", for a single study.
 - **Check for newer evidence** (PubMed or web search) before a health verdict, above all when the episode is a rebroadcast.
-- **Failed feeds:** if `fetch_week.py` exits with an error, retry it. If a feed still fails, say so in the issue.
+- **Failed feeds:** if `fetch_week.py` exits with an error, retry it. If one feed still fails, leave that show out and say so in the issue. If most fail, stop (see step 2).
+- **Every detail comes from a source you opened.** Quotations are copied word for word from the transcript. Anything from outside the episode is said to be so, and its sentence links to the source.
 - **Never fabricate facts or scores:** If a show has `show_notes_only`, note it transparently; verify every sports result via web search.
 - **Standard relative Markdown links** (`../episodes/...`, `../topics/...`) so everything works natively on GitHub web/mobile without Obsidian.
