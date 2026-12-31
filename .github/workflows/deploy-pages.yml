@@ -26,6 +26,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Fingerprint of the issue
+        id: issue
+        run: echo "id=$(python3 scripts/quality_gate.py --hash)" >> "$GITHUB_OUTPUT"
+      - name: Was this exact issue already checked against its sources?
+        id: checked
+        uses: actions/cache@v4
+        with:
+          path: .sources-ok
+          key: sources-ok-${{ steps.issue.outputs.id }}-${{ hashFiles('scripts/check_sources.py', 'scripts/fetch_week.py') }}
+      - name: Source check (docs/quality-gate.md)
+        if: steps.checked.outputs.cache-hit != 'true'
+        run: python3 scripts/check_sources.py && touch .sources-ok
       - name: Quality gate (docs/quality-gate.md)
         run: |
           python3 -m pip install -q playwright

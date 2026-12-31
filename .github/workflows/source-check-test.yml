@@ -1,0 +1,13 @@
+name: Source check test (temporary)
+on:
+  push:
+    branches: ["claude/source-check"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_sources.py issues/2026-W53.md
+      - if: always()
+        run: python3 scripts/check_sources.py issues/2026-W52.md

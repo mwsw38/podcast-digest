@@ -166,15 +166,13 @@ def score_link_match(ep_title: str, href: str, prefix: str) -> float:
     if (ep_part.group(1) if ep_part else None) != (tail_part.group(1) if tail_part else None):
         if ep_part and tail_part or not (ep_num and re.search(rf"\b{ep_num}\b", tail)):
             return 0.0
-    m_tail_exact = re.fullmatch(r"(\d{2,5})", tail)
-    m_tail_lead = re.match(r"^(\d{2,5})-", tail)
-    m_tail_end = re.search(r"-(\d{2,5})$", tail)
-    if m_tail_exact:
-        tail_num = m_tail_exact.group(1)
-    elif m_tail_lead:
-        tail_num = m_tail_lead.group(1)
-    elif m_tail_end:
-        tail_num = m_tail_end.group(1)
+    # A slug can hold a number at each end ("17-lessons-for-2027-1195"), so look at both
+    tail_nums = set(re.findall(r"^(\d{2,5})(?=-|$)|(?<=-)(\d{2,5})$", tail))
+    tail_nums = {n for pair in tail_nums for n in pair if n}
+    if ep_num in tail_nums:
+        tail_num = ep_num
+    elif tail_nums:
+        tail_num = sorted(tail_nums)[-1]
 
     # Hard reject conflicting episode numbers (e.g. ep 734 vs URL 723-...)
     if ep_num and tail_num and ep_num != tail_num:
