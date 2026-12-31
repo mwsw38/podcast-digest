@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Dracula | The Sunday Magazine</title>
+  <script>
+(function(){
+  var d=document.documentElement,s=null;
+  try{s=localStorage.getItem('tsm-theme')}catch(e){}
+  d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  window.toggleTheme=function(){
+    d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';
+    try{localStorage.setItem('tsm-theme',d.dataset.theme)}catch(e){}
+  };
+})();
+</script>
+  <link rel="stylesheet" href="../assets/style.css?v=e461d7bc" />
+</head>
+<body class="inner">
+  <div class="wrap">
+    <div class="bar"><a href="../archive.html">All issues</a><button type="button" onclick="toggleTheme()">Light or dark</button></div>
+    <a class="nameplate" href="../index.html">The Sunday Magazine</a>
+    <div class="folio" aria-hidden="true"></div>
+    <main>
+<article class="story" style="border:0;margin-top:0"><header><p class="label">In Our Time</p><h2 style="font-size:clamp(32px,4.6vw,56px)">Dracula</h2><p class="sub">Bram Stoker crafted Dracula as a procedural novel of cutting-edge Victorian technology against ancient dread; in the original novel, the Count walks freely in broad daylight.</p></header><div class="cols"><p class="side">31 December 2026<br />48m</p><div class="prose"><ul><li><strong>Featured in:</strong> <a href="../issues/2026-W53.html#pillar-iv--how-the-world-works">Issue 02 — 2026-W53</a></li><li><strong>Transcript:</strong> Show notes summary <em>(BBC Sounds broadcast December 31, 2026)</em></li></ul>
+<h2 id="key-concepts--context">Key Concepts &amp; Context</h2>
+<ul><li><strong>Modernity vs. ancient superstition:</strong> While remembered as Gothic folklore, Stoker’s 1897 novel is built out of the newest Victorian technologies: shorthand diaries, wax-cylinder phonograph recordings, Remington typewriters, railway timetables, and blood transfusions. Mina Harker and the vampire hunters act as a forensic data-collation agency tracking a supernatural threat.</li><li><strong>Victorian social anxieties:</strong> The narrative channeled acute late-Victorian fears: imperial decline and reverse colonization from the East; biological and moral degeneration (echoing Lombroso’s criminological theories); the sexual agency of the “New Woman”; and blood-borne disease like syphilis.</li><li><strong>The sunlight myth:</strong> In Stoker’s text, Dracula is never burned or destroyed by daylight. He walks down London streets in the afternoon sun without incident, though his shape-shifting and mist abilities are muted. The mortal vulnerability to sunlight was invented by F.W. Murnau for the 1922 film <em>Nosferatu</em>.</li><li><strong>Academic panel:</strong> Misha Glenny discussed the work with Jarlath Killeen (Trinity College Dublin), Sam George (University of Hertfordshire), and Sorcha Ní Fhlainn (Manchester Metropolitan University).</li></ul></div></div></article>
+    </main>
+    <footer class="foot"><a href="../index.html">Latest issue</a><a href="../archive.html">All issues</a></footer>
+  </div>
+</body>
+</html>

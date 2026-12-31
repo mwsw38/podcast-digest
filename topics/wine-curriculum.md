@@ -5,7 +5,7 @@ Mark each lesson `[x]` with its issue code (e.g. `(2026-W52)`) once published so
 
 ## Foundations (Weeks 1–5)
 - [x] **01. The Four Sips** *(2026-W52)*: Acidity, tannin, body, and finish — the only four dials you need to understand any glass of wine.
-- [ ] **02. Old World vs. New World:** Why a French Pinot Noir tastes earthy and restrained while a California one tastes like ripe cherries (climate, soil, and winemaking law).
+- [x] **02. Old World vs. New World:** *(2026-W53)* Why a French Pinot Noir tastes earthy and restrained while a California one tastes like ripe cherries (climate, soil, and winemaking law).
 - [ ] **03. Austria in 60 Seconds:** Grüner Veltliner, Wachau tiers (*Steinfeder*, *Federspiel*, *Smaragd*), and why Austrian reds like Blaufränkisch punch way above their price.
 - [ ] **04. Reading a Restaurant Wine List:** How markups work, why the second-cheapest bottle is a trap, and how to talk to a sommelier in one sentence without pretending to be an expert.
 - [ ] **05. Serving Temperature & Decanting:** Why most people drink reds too warm and whites too cold — and which bottles actually benefit from air.
