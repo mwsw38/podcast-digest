@@ -86,7 +86,7 @@ th{text-align:left;font-weight:400;color:var(--soft);padding:8px 16px 8px 0;bord
 td{vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
 td:first-child,.verdict{font-weight:600}
 td:last-child,th:last-child{padding-right:0}
-.table-wrap+p{margin-top:18px;font-size:16px;color:var(--soft)}
+.table-wrap~p{margin-top:18px;font-size:16px;color:var(--soft)}
 .verdict.no{color:var(--red)}
 
 /* back of the book */
