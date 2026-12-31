@@ -2,22 +2,22 @@
 title: "Improve Fascia for Health, Mobility & Pain Relief"
 show: "Huberman Lab"
 date: 2026-12-28
-duration: "1h 36m"
+duration: "1h 35m"
 issue: "2026-W53"
-source: "happyscribe"
+source: "podscripts"
 topics: ["Longevity", "Mobility", "Physiology"]
-one_liner: "Fascia remodels on a 300 to 500 day collagen cycle; gentle 4/10 stretching releases inflammation-resolving resolvin D1, while aggressive rolling causes acute tissue injury."
+one_liner: "Stretch at four or five out of ten. Forcing stiff tissue can inflame it and make things worse."
 ---
 
 # Improve Fascia for Health, Mobility & Pain Relief
 
-- **Show:** Huberman Lab · **Date:** 2026-12-28 · **Duration:** 1h 36m
+- **Show:** Huberman Lab · **Date:** 2026-12-28 · **Duration:** 1h 35m
 - **Featured in:** [Issue 02 — 2026-W53](../issues/2026-W53.md#pillar-i--body--longevity)
-- **Transcript:** [Huberman Lab](https://www.hubermanlab.com/episode/improve-fascia-for-health-mobility-and-pain-relief)
+- **Transcript:** [Podscripts](https://podscripts.co/podcasts/huberman-lab/improve-fascia-for-health-mobility-pain-relief)
 
-## Key Concepts & Protocols
-- **An active sensory organ:** Fascia is an interconnected web of collagenous connective tissue that wraps individual muscle fibres, organ systems, and peripheral nerves. Studded with mechanoreceptors and sensory endings, it functions as a primary coordinator of proprioception and posture.
-- **Collagen turnover and fibroblasts:** Fibroblasts embedded within the extracellular matrix detect mechanical tension. While baseline collagen turnover takes roughly 300 to 500 days, targeted stretch induces fibroblasts to secrete collagenase, dissolving stiff fibrotic cross-links and permitting structural remodeling.
-- **The shear plane reality check:** In human ultrasound trials led by Dr. Helene Langevin, people with chronic low back pain had roughly 20% to 50% less sliding motion (shear strain) between thoracolumbar fascial layers compared to pain-free controls. The layers moved as a rigid, adherent sheet rather than sliding freely.
-- **The danger of aggressive mashing:** High-intensity foam rolling or lacrosse ball compression at a pain level of 7 to 10 out of 10 causes mechanical damage, micro-tearing, and reactive inflammation. Gentle stretching at 4 to 5 out of 10 effort triggers the release of resolvin D1, a lipid mediator that actively clears inflammation and encourages healthy collagen alignment.
-- **Adoptable protocols:** Daily hip flexor extension ("knee behind the glute" for 15 to 30 seconds per side without bouncing); 20 to 30 seconds of light skipping to maintain elastic recoil; and multi-joint whole-body diagonal stretches rather than single-joint isolation.
+## Key Points
+- **What it is:** Fascia is connective tissue, largely collagen, that wraps muscles and links them. It takes 300 to 500 days to turn over, but stretched spots can change much faster because fibroblasts release collagenase.
+- **Back pain:** In a study by Helene Langevin, layers in painful backs slid about 20% less. Huberman stresses that this is a correlation. A [2026 review](https://doi.org/10.1186/s40798-026-01064-3) found the two studies of sliding disagree.
+- **How hard:** Four or five out of ten, for five to 30 seconds, plus slow movement at the end of the range. Seven or more probably makes it worse. He says gentle work can release resolvin D1, which calms inflammation.
+- **Foam rolling:** Useful, but many people start too hard. Begin with a soft inflatable ball (Jill Miller).
+- **Daily habits:** Knee behind the hip at least once a day (Kelly Starrett), and 20 to 30 seconds of skipping (Stu McMillan) or light bouncing (Bill Parisi).

@@ -2,21 +2,21 @@
 title: "How To Escape The Traps Of A Dopamine Hole (#1194)"
 show: "Modern Wisdom"
 date: 2026-12-26
-duration: "18m"
+duration: "1h 48m"
 issue: "2026-W53"
 source: "happyscribe"
 topics: ["Habits", "Focus", "Psychology"]
-one_liner: "Passive digital scrolling provides anticipation rather than true reward; inserting physical micro-friction protects cognitive agency."
+one_liner: "Lewis Corse argues that we scroll for relief, and that telling people to stop does little unless something better pulls them away."
 ---
 
-# How To Escape The Traps Of A Dopamine Hole — Newel Of Knowledge (#1194)
+# How To Escape The Traps Of A Dopamine Hole (#1194)
 
-- **Show:** Modern Wisdom · **Date:** 2026-12-26 · **Duration:** 18m
+- **Show:** Modern Wisdom, with Lewis Corse of Newel of Knowledge · **Date:** 2026-12-26 · **Duration:** 1h 48m
 - **Featured in:** [Issue 02 — 2026-W53](../issues/2026-W53.md#pillar-ii--mind--how-to-live)
-- **Transcript:** [Chris Williamson](https://chriswillx.com/podcast/)
+- **Transcript:** [HappyScribe](https://podcasts.happyscribe.com/modern-wisdom/how-to-escape-the-traps-of-a-dopamine-hole-newel-of-knowledge-1194)
 
-## Key Concepts & Protocols
-- **The dopamine hole defined:** Sinking into low-friction digital media (algorithmic short videos, feed refreshing, clip streams) where the brain stays hooked on anticipation without ever experiencing actual pleasure or satisfaction.
-- **The mirage of friction-free life:** When all resistance is engineered out of daily habits, self-regulation atrophies. Convenience becomes a cognitive liability.
-- **Intentional micro-friction:** Placing strategic barriers in front of unwanted behaviors: using grayscale screen filters, logging out of social apps after every session, charging phones in distant rooms, and keeping physical books in sight.
-- **Active decompression:** Replacing mindless screen scrolling with unhurried walks without earphones or quiet observation, allowing the brain's default mode network to consolidate thoughts.
+## Key Points
+- **The dopamine hole:** The flat state after hours of easy stimulation. The brain chemistry he gives is a loose picture, not established science.
+- **Why we stay:** Scrolling brings relief now, and the cost arrives so late that the brain does not connect the two.
+- **What helps:** Behavioral activation, a treatment for depression that brings people back to rewarding activities, and a reason bigger than yourself.
+- **Also in the episode:** Self-esteem as a measure of how others see us, people pleasing, and learning to say no.

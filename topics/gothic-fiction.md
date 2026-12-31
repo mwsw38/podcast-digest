@@ -4,4 +4,4 @@
 
 | Date | Show | Episode | Core Takeaway | Issue |
 |---|---|---|---|---|
-| 2026-12-31 | In Our Time | [Dracula](../episodes/in-our-time-2026-12-31-dracula.md) | Bram Stoker crafted Dracula as a procedural novel of cutting-edge Victorian technology against ancient dread; in the original novel, the Count walks freely in broad daylight. | [2026-W53](../issues/2026-W53.md) |
+| 2026-12-31 | In Our Time | [Dracula](../episodes/in-our-time-2026-12-31-dracula.md) | Stoker's Dracula is told through modern paperwork, and its vampire can walk about by day. | [2026-W53](../issues/2026-W53.md) |

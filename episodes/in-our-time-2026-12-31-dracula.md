@@ -6,17 +6,16 @@ duration: "48m"
 issue: "2026-W53"
 source: "show_notes_only"
 topics: ["Literature", "Victorian Era", "Gothic Fiction"]
-one_liner: "Bram Stoker crafted Dracula as a procedural novel of cutting-edge Victorian technology against ancient dread; in the original novel, the Count walks freely in broad daylight."
+one_liner: "Stoker's Dracula is told through modern paperwork, and its vampire can walk about by day."
 ---
 
-# Dracula — In Our Time (BBC Radio 4)
+# Dracula *(Show-notes summary, same-day release)*
 
-- **Show:** In Our Time · **Date:** 2026-12-31 · **Duration:** 48m
+- **Show:** BBC Radio 4, In Our Time (Misha Glenny, with Jarlath Killeen, Sam George & Sorcha Ní Fhlainn) · **Date:** 2026-12-31 · **Duration:** 48m
 - **Featured in:** [Issue 02 — 2026-W53](../issues/2026-W53.md#pillar-iv--how-the-world-works)
-- **Transcript:** Show notes summary *(BBC Sounds broadcast December 31, 2026)*
+- **Episode page:** [BBC Radio 4](https://www.bbc.co.uk/programmes/m0034z6m)
 
-## Key Concepts & Context
-- **Modernity vs. ancient superstition:** While remembered as Gothic folklore, Stoker's 1897 novel is built out of the newest Victorian technologies: shorthand diaries, wax-cylinder phonograph recordings, Remington typewriters, railway timetables, and blood transfusions. Mina Harker and the vampire hunters act as a forensic data-collation agency tracking a supernatural threat.
-- **Victorian social anxieties:** The narrative channeled acute late-Victorian fears: imperial decline and reverse colonization from the East; biological and moral degeneration (echoing Lombroso's criminological theories); the sexual agency of the "New Woman"; and blood-borne disease like syphilis.
-- **The sunlight myth:** In Stoker's text, Dracula is never burned or destroyed by daylight. He walks down London streets in the afternoon sun without incident, though his shape-shifting and mist abilities are muted. The mortal vulnerability to sunlight was invented by F.W. Murnau for the 1922 film *Nosferatu*.
-- **Academic panel:** Misha Glenny discussed the work with Jarlath Killeen (Trinity College Dublin), Sam George (University of Hertfordshire), and Sorcha Ní Fhlainn (Manchester Metropolitan University).
+## Key Points
+- **From the program notes:** The plot is told through diaries, letters and newspaper reports, and sets modern science against superstition. Themes include sexuality, religion, scientific progress and fear of foreign invasion.
+- **From the novel:** The Count reads a railway guide, is seen in Piccadilly on a hot day, and is killed with knives at sunset.
+- **From film history:** Death by sunlight comes from F. W. Murnau's *Nosferatu* (1922).
